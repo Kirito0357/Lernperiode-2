@@ -59,7 +59,7 @@
 - [x] Sprache auswahl machen
 - Heute habe ich ein Feature eingefügt, mit dem man jetzt mit esc aus der seite gehen kann, ein Feature mit dem man eine Suchleiste hat und die letzte Suche wird gespeichert. Alle Gegner habe ich eingefügt und auf der Startseite als Auswahl gegeben. Dazu habe ich noch eine Funktion mit der man zwischen Englisch und Deutsch wechseln kann gemacht.
 
-- [ ] ## 11.12.26
+-  ## 11.12.26
 - [ ] Waffenvergleich möglichkeit
 - [ ] Ideales Gewicht
 - [ ] Checkliste für Bosse machen
