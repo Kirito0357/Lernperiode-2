@@ -47,26 +47,20 @@ namespace Elden_Ring
             AktualisiereGesamtgewicht();
         }
 
-        // ============================================================
-        // START: WAS AM ANFANG SICHTBAR IST
-        // ============================================================
 
         private void StelleGrundzustandEin()
         {
             button1.Visible = true;
 
-            // Nahkampf: zuerst nur die Kategorie
             comboBox1.Visible = true;
             comboBox2.Visible = false;
             listBox1.Visible = false;
 
-            // Fernkampf / Katalysatoren: zuerst nur die Art
             comboBox3.Visible = true;
             comboBox4.Visible = false;
             comboBox5.Visible = false;
             listBox2.Visible = false;
 
-            // Rüstung
             comboBox6.Visible = true;
             comboBox7.Visible = true;
             comboBox8.Visible = true;
@@ -77,7 +71,6 @@ namespace Elden_Ring
             listBox6.Visible = true;
             listBox7.Visible = true;
 
-            // In den Listen kann man nichts anklicken, nur lesen
             listBox1.HorizontalScrollbar = true;
             listBox1.SelectionMode = SelectionMode.None;
 
@@ -106,12 +99,10 @@ namespace Elden_Ring
 
         private void MacheDesign()
         {
-            // ---------- Fenster ----------
             this.BackColor = Design.Hintergrund;
             this.DoubleBuffered = true;
             this.ResizeRedraw = true;
 
-            // ---------- Titel und Trennlinien ----------
             label12.Font = Design.Titel;
             label12.ForeColor = Design.GoldHell;
             label12.BackColor = Color.Transparent;
@@ -123,7 +114,6 @@ namespace Elden_Ring
             linie5.BackColor = Design.GoldDunkel;
             linie6.BackColor = Design.GoldDunkel;
 
-            // ---------- Überschriften der Spalten ----------
             label1.Font = Design.Ueberschrift;
             label1.ForeColor = Design.GoldHell;
             label1.BackColor = Color.Transparent;
@@ -144,7 +134,6 @@ namespace Elden_Ring
             label5.ForeColor = Design.GoldHell;
             label5.BackColor = Color.Transparent;
 
-            // ---------- Beschriftungen Rüstung ----------
             label13.Font = Design.Text;
             label13.ForeColor = Design.GoldHell;
             label13.BackColor = Color.Transparent;
@@ -161,7 +150,6 @@ namespace Elden_Ring
             label16.ForeColor = Design.GoldHell;
             label16.BackColor = Color.Transparent;
 
-            // ---------- Beschriftungen Verbesserung ----------
             label17.Font = Design.Text;
             label17.ForeColor = Design.GoldHell;
             label17.BackColor = Color.Transparent;
@@ -170,7 +158,6 @@ namespace Elden_Ring
             label18.ForeColor = Design.GoldHell;
             label18.BackColor = Color.Transparent;
 
-            // ---------- Beschriftungen Stats ----------
             label6.Font = Design.Text;
             label6.ForeColor = Design.Gold;
             label6.BackColor = Color.Transparent;
@@ -195,7 +182,6 @@ namespace Elden_Ring
             label11.ForeColor = Design.GoldHell;
             label11.BackColor = Color.Transparent;
 
-            // ---------- Auswahlfelder ----------
             comboBox1.Font = Design.Text;
             comboBox1.ForeColor = Design.Gold;
             comboBox1.BackColor = Design.Feld;
@@ -241,7 +227,6 @@ namespace Elden_Ring
             comboBox9.BackColor = Design.Feld;
             Design.MacheEldenAuswahl(comboBox9);
 
-            // ---------- Listen ----------
             listBox1.Font = Design.Text;
             listBox1.ForeColor = Design.Gold;
             listBox1.BackColor = Design.Feld;
@@ -277,7 +262,6 @@ namespace Elden_Ring
             listBox7.BackColor = Design.Feld;
             Design.MacheEldenListe(listBox7);
 
-            // ---------- Knöpfe ----------
             button1.Font = Design.Text;
             Design.MacheEldenKnopf(button1);
 
@@ -290,7 +274,6 @@ namespace Elden_Ring
             button4.Font = Design.Text;
             Design.MacheEldenKnopf(button4);
 
-            // ---------- Zahlenfelder Stats ----------
             numericUpDown1.Font = Design.Text;
             numericUpDown1.ForeColor = Design.Gold;
             numericUpDown1.BackColor = Design.Feld;
@@ -1727,7 +1710,6 @@ namespace Elden_Ring
                 numericUpDown5.Value = StatAusText(zeilen[4]);
                 numericUpDown6.Value = StatAusText(zeilen[5]);
 
-                // Verbesserung (steht erst in neueren stats.txt-Dateien)
                 if (zeilen.Length >= 8)
                 {
                     numericUpDown7.Value = StufeAusText(zeilen[6]);
@@ -1740,7 +1722,6 @@ namespace Elden_Ring
             }
         }
 
-        // Macht aus dem Text eine Verbesserungsstufe zwischen 0 und 25
         private static decimal StufeAusText(string text)
         {
             int zahl;
