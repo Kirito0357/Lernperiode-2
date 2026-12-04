@@ -53,5 +53,7 @@
 
 - ## 04.12.26
 - [ ] QOF Features einfügen
-- [x] Erste paar hundert Zeilen Code ändern
-- [x] Waffenverbesserungen einfügen
+- [x] Erste paar hundert Zeilen Code ändern (HA)
+- [x] Waffenverbesserungen einfügen (HA)
+- [ ] Gegner Datenbank einfügen
+- [ ] Sprache auswahl machen
