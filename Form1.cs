@@ -9,22 +9,20 @@ namespace Elden_Ring
 {
     public partial class Form1 : Form
     {
-        private readonly string excelDateiPfad =
-            Path.Combine(
-                AppContext.BaseDirectory,
-                "Waffen_Datenbank Offiziell.xlsx"
-            );
+        private readonly string excelDateiPfad = Sprache.ExcelPfad();
 
         private readonly Dictionary<string, string> gewaehlteRuestung =
             new Dictionary<string, string>();
 
-        private const string KeineRuestung = "— Keine —";
+        private readonly string KeineRuestung = Sprache.T("— Keine —");
 
         private FavoritenForm? favoritenFenster;
 
         public Form1()
         {
             InitializeComponent();
+            Sprache.UebersetzeFenster(this);
+            Komfort.Einrichten(this, listBox1, listBox2, listBox3, listBox5, listBox6, listBox7, listBox4);
 
             StelleGrundzustandEin();
             MacheDesign();
@@ -304,7 +302,6 @@ namespace Elden_Ring
             numericUpDown6.BackColor = Design.Feld;
             Design.MacheEldenZahlenfeld(numericUpDown6);
 
-            // ---------- Zahlenfelder Verbesserung ----------
             numericUpDown7.Font = Design.Text;
             numericUpDown7.ForeColor = Design.GoldHell;
             numericUpDown7.BackColor = Design.Feld;
@@ -316,36 +313,28 @@ namespace Elden_Ring
             Design.MacheEldenZahlenfeld(numericUpDown8);
         }
 
-        // ============================================================
-        // EREIGNISSE (was passiert, wenn man etwas ändert)
-        // ============================================================
 
         private void VerbindeEreignisse()
         {
             this.Paint += Form1_Paint;
             this.FormClosing += Form1_FormClosing;
 
-            // Diese vier stehen nicht im Designer
             comboBox5.SelectedIndexChanged += comboBox5_SelectedIndexChanged;
             comboBox7.SelectedIndexChanged += comboBox7_SelectedIndexChanged;
             comboBox8.SelectedIndexChanged += comboBox8_SelectedIndexChanged;
             comboBox9.SelectedIndexChanged += comboBox9_SelectedIndexChanged;
 
-            // Stats: Werte neu berechnen
             numericUpDown1.ValueChanged += StatsGeaendert;
             numericUpDown2.ValueChanged += StatsGeaendert;
             numericUpDown3.ValueChanged += StatsGeaendert;
             numericUpDown4.ValueChanged += StatsGeaendert;
             numericUpDown5.ValueChanged += StatsGeaendert;
 
-            // Ausdauer: Gewicht neu berechnen
             numericUpDown6.ValueChanged += AusdauerGeaendert;
 
-            // Verbesserung: Werte neu berechnen
             numericUpDown7.ValueChanged += StatsGeaendert;
             numericUpDown8.ValueChanged += StatsGeaendert;
 
-            // Zu grosse Zahlen beim Tippen sofort korrigieren
             numericUpDown1.TextChanged += StatEingabePruefen;
             numericUpDown2.TextChanged += StatEingabePruefen;
             numericUpDown3.TextChanged += StatEingabePruefen;
@@ -366,13 +355,12 @@ namespace Elden_Ring
                 return;
 
             MessageBox.Show(
-                "Die Excel-Datei wurde nicht gefunden.\n\n" +
-                "Gesuchter Pfad:\n" +
+                Sprache.T("Die Excel-Datei wurde nicht gefunden.") + "\n\n" +
+                Sprache.T("Gesuchter Pfad:") + "\n" +
                 excelDateiPfad +
                 "\n\n" +
-                "Stelle in Visual Studio bei der Excel-Datei " +
-                "\"Kopieren, wenn neuer\" ein.",
-                "Excel-Datei fehlt",
+                Sprache.T("Stelle in Visual Studio bei der Excel-Datei \"Kopieren, wenn neuer\" ein."),
+                Sprache.T("Excel-Datei fehlt"),
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );
@@ -411,12 +399,14 @@ namespace Elden_Ring
                 "Krallen",
                 "Fackeln"
             });
+            Sprache.UebersetzeListe(comboBox1);
 
             comboBox3.Items.AddRange(new string[]
             {
                 "Fernkampf",
                 "Katalysatoren"
             });
+            Sprache.UebersetzeListe(comboBox3);
         }
 
         // ============================================================
@@ -440,7 +430,7 @@ namespace Elden_Ring
 
             comboBox2.Visible = true;
 
-            switch (comboBox1.Text)
+            switch (Sprache.Deutsch(comboBox1.Text))
             {
                 case "Dolche":
                     comboBox2.Items.AddRange(new string[]
@@ -685,6 +675,8 @@ namespace Elden_Ring
                     });
                     break;
             }
+
+            Sprache.UebersetzeNamen(comboBox2);
         }
 
         // ============================================================
@@ -715,9 +707,9 @@ namespace Elden_Ring
 
             if (!File.Exists(excelDateiPfad))
             {
-                zielListBox.Items.Add("Excel-Datei wurde nicht gefunden.");
+                zielListBox.Items.Add(Sprache.T("Excel-Datei wurde nicht gefunden."));
                 zielListBox.Items.Add("");
-                zielListBox.Items.Add("Gesuchter Pfad:");
+                zielListBox.Items.Add(Sprache.T("Gesuchter Pfad:"));
                 zielListBox.Items.Add(excelDateiPfad);
                 return;
             }
@@ -749,7 +741,7 @@ namespace Elden_Ring
                             int letzteSpalte = blatt.Row(3).LastCellUsed()?.Address.ColumnNumber ?? 1;
 
                             zielListBox.Items.Add("——————————  ·  ——————————");
-                            zielListBox.Items.Add("Waffe: " + name);
+                            zielListBox.Items.Add(Sprache.T("Waffe") + ": " + name);
                             zielListBox.Items.Add("——————————  ·  ——————————");
 
                             for (int spalte = 2; spalte <= letzteSpalte; spalte++)
@@ -759,9 +751,9 @@ namespace Elden_Ring
                                     string asche = blatt.Cell(zeile, spalte).GetString().Trim();
 
                                     if (string.IsNullOrWhiteSpace(asche))
-                                        asche = "Keine Angabe";
+                                        asche = Sprache.T("Keine Angabe");
 
-                                    zielListBox.Items.Add("Kriegsasche: " + asche);
+                                    zielListBox.Items.Add(Sprache.T("Kriegsasche") + ": " + asche);
                                     zielListBox.Items.Add("--------------------------------");
                                     break;
                                 }
@@ -787,10 +779,10 @@ namespace Elden_Ring
                                 }
 
                                 if (string.IsNullOrWhiteSpace(wert))
-                                    wert = "Keine Angabe";
+                                    wert = Sprache.T("Keine Angabe");
 
                                 zielListBox.Items.Add(
-                                    bezeichnung + ": " + wert
+                                    Sprache.T(bezeichnung) + ": " + wert
                                 );
                             }
 
@@ -801,12 +793,12 @@ namespace Elden_Ring
                     }
                 }
 
-                zielListBox.Items.Add("Keine Daten gefunden für: " + waffe);
+                zielListBox.Items.Add(Sprache.T("Keine Daten gefunden für: ") + waffe);
             }
             catch (Exception ex)
             {
                 zielListBox.Items.Clear();
-                zielListBox.Items.Add("Fehler beim Lesen der Excel-Datei:");
+                zielListBox.Items.Add(Sprache.T("Fehler beim Lesen der Excel-Datei:"));
                 zielListBox.Items.Add("");
                 zielListBox.Items.Add(ex.Message);
             }
@@ -839,7 +831,9 @@ namespace Elden_Ring
 
             comboBox4.Visible = true;
 
-            if (comboBox3.Text == "Fernkampf")
+            string art = Sprache.Deutsch(comboBox3.Text);
+
+            if (art == "Fernkampf")
             {
                 comboBox4.Items.AddRange(new string[]
                 {
@@ -850,7 +844,7 @@ namespace Elden_Ring
                     "Ballisten"
                 });
             }
-            else if (comboBox3.Text == "Katalysatoren")
+            else if (art == "Katalysatoren")
             {
                 comboBox4.Items.AddRange(new string[]
                 {
@@ -858,6 +852,8 @@ namespace Elden_Ring
                     "Heilige Siegel"
                 });
             }
+
+            Sprache.UebersetzeListe(comboBox4);
         }
 
         private void comboBox4_SelectedIndexChanged(object sender, EventArgs e)
@@ -876,7 +872,7 @@ namespace Elden_Ring
 
             comboBox5.Visible = true;
 
-            switch (comboBox4.Text)
+            switch (Sprache.Deutsch(comboBox4.Text))
             {
                 case "Leichte Bögen":
                     comboBox5.Items.AddRange(new string[]
@@ -945,6 +941,8 @@ namespace Elden_Ring
                     });
                     break;
             }
+
+            Sprache.UebersetzeNamen(comboBox5);
         }
 
         private void comboBox5_SelectedIndexChanged(object sender, EventArgs e)
@@ -995,8 +993,8 @@ namespace Elden_Ring
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Fehler beim Lesen der Excel-Datei:\n\n" + ex.Message,
-                    "Fehler",
+                    Sprache.T("Fehler beim Lesen der Excel-Datei:") + "\n\n" + ex.Message,
+                    Sprache.T("Fehler"),
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
@@ -1054,9 +1052,9 @@ namespace Elden_Ring
 
             if (!File.Exists(excelDateiPfad))
             {
-                zielListBox.Items.Add("Excel-Datei wurde nicht gefunden.");
+                zielListBox.Items.Add(Sprache.T("Excel-Datei wurde nicht gefunden."));
                 zielListBox.Items.Add("");
-                zielListBox.Items.Add("Gesuchter Pfad:");
+                zielListBox.Items.Add(Sprache.T("Gesuchter Pfad:"));
                 zielListBox.Items.Add(excelDateiPfad);
                 return;
             }
@@ -1067,7 +1065,7 @@ namespace Elden_Ring
                 {
                     if (!workbook.TryGetWorksheet(blattName, out IXLWorksheet blatt))
                     {
-                        zielListBox.Items.Add("Blatt nicht gefunden: " + blattName);
+                        zielListBox.Items.Add(Sprache.T("Blatt nicht gefunden: ") + blattName);
                         return;
                     }
 
@@ -1104,10 +1102,10 @@ namespace Elden_Ring
                             }
 
                             if (string.IsNullOrWhiteSpace(wert))
-                                wert = "Keine Angabe";
+                                wert = Sprache.T("Keine Angabe");
 
                             zielListBox.Items.Add(
-                                bezeichnung + ": " + wert
+                                Sprache.T(bezeichnung) + ": " + wert
                             );
                         }
 
@@ -1115,12 +1113,12 @@ namespace Elden_Ring
                     }
                 }
 
-                zielListBox.Items.Add("Keine Daten gefunden für: " + ruestung);
+                zielListBox.Items.Add(Sprache.T("Keine Daten gefunden für: ") + ruestung);
             }
             catch (Exception ex)
             {
                 zielListBox.Items.Clear();
-                zielListBox.Items.Add("Fehler beim Lesen der Excel-Datei:");
+                zielListBox.Items.Add(Sprache.T("Fehler beim Lesen der Excel-Datei:"));
                 zielListBox.Items.Add("");
                 zielListBox.Items.Add(ex.Message);
             }
@@ -1146,9 +1144,9 @@ namespace Elden_Ring
 
             ziel.Items.Clear();
             ziel.Items.Add("——————————  ·  ——————————");
-            ziel.Items.Add(blattName);
+            ziel.Items.Add(Sprache.T(blattName));
             ziel.Items.Add("——————————  ·  ——————————");
-            ziel.Items.Add("Noch nichts ausgewählt.");
+            ziel.Items.Add(Sprache.T("Noch nichts ausgewählt."));
         }
 
         private void AktualisiereGesamtgewicht()
@@ -1159,17 +1157,17 @@ namespace Elden_Ring
             var auswahl = new List<(string Anzeige, string Name, string? Blatt)>();
 
             if (comboBox2.SelectedIndex != -1)
-                auswahl.Add(("Nahkampfwaffe", comboBox2.SelectedItem?.ToString() ?? "", null));
+                auswahl.Add((Sprache.T("Nahkampfwaffe"), comboBox2.SelectedItem?.ToString() ?? "", null));
 
             if (comboBox5.SelectedIndex != -1)
-                auswahl.Add(("Fernkampf / Katalysator", comboBox5.SelectedItem?.ToString() ?? "", null));
+                auswahl.Add((Sprache.T("Fernkampf / Katalysator"), comboBox5.SelectedItem?.ToString() ?? "", null));
 
             string[,] ruestungsTeile =
             {
-                { "Kopfbedeckungen", "Kopfbedeckung" },
-                { "Torsos", "Brustschutz" },
-                { "Armschützer", "Armpanzerung" },
-                { "Beinschützer", "Beinschutz" }
+                { "Kopfbedeckungen", Sprache.T("Kopfbedeckung") },
+                { "Torsos", Sprache.T("Brustschutz") },
+                { "Armschützer", Sprache.T("Armpanzerung") },
+                { "Beinschützer", Sprache.T("Beinschutz") }
             };
 
             for (int i = 0; i < ruestungsTeile.GetLength(0); i++)
@@ -1181,18 +1179,18 @@ namespace Elden_Ring
             }
 
             listBox4.Items.Add("——————————  ·  ——————————");
-            listBox4.Items.Add("Gewicht der Ausrüstung");
+            listBox4.Items.Add(Sprache.T("Gewicht der Ausrüstung"));
             listBox4.Items.Add("——————————  ·  ——————————");
 
             if (auswahl.Count == 0)
             {
-                listBox4.Items.Add("Noch keine Ausrüstung ausgewählt.");
+                listBox4.Items.Add(Sprache.T("Noch keine Ausrüstung ausgewählt."));
                 return;
             }
 
             if (!File.Exists(excelDateiPfad))
             {
-                listBox4.Items.Add("Excel-Datei wurde nicht gefunden.");
+                listBox4.Items.Add(Sprache.T("Excel-Datei wurde nicht gefunden."));
                 return;
             }
 
@@ -1218,20 +1216,20 @@ namespace Elden_Ring
                         {
                             listBox4.Items.Add(
                                 eintrag.Anzeige + ": " + eintrag.Name +
-                                " (Gewicht nicht gefunden)"
+                                " (" + Sprache.T("Gewicht nicht gefunden") + ")"
                             );
                         }
                     }
                 }
 
                 listBox4.Items.Add("--------------------------------");
-                listBox4.Items.Add("Gesamtgewicht: " + gesamt.ToString("0.0"));
+                listBox4.Items.Add(Sprache.T("Gesamtgewicht: ") + gesamt.ToString("0.0"));
 
                 ZeigeGewichtsklasse(gesamt);
             }
             catch (Exception ex)
             {
-                listBox4.Items.Add("Fehler beim Lesen der Excel-Datei:");
+                listBox4.Items.Add(Sprache.T("Fehler beim Lesen der Excel-Datei:"));
                 listBox4.Items.Add(ex.Message);
             }
         }
@@ -1302,7 +1300,6 @@ namespace Elden_Ring
 
             if (int.TryParse(feld.Text, out zahl))
             {
-                // Nicht höher als das Maximum (Stats 99, Verbesserung 25)
                 if (zahl > feld.Maximum)
                 {
                     feld.Value = feld.Maximum;
@@ -1343,21 +1340,18 @@ namespace Elden_Ring
             double phys = HoleZahl(blatt, zeile, "Phys.");
             double nebenSchaden = HoleZahl(blatt, zeile, "Neben-Schaden");
 
-            // ---------- Verbesserung ----------
-            // Nahkampfwaffe (listBox1) nimmt numericUpDown7, Fernkampf/Katalysator (listBox2) numericUpDown8
             int stufe = (int)numericUpDown7.Value;
 
             if (zielListBox == listBox2)
                 stufe = (int)numericUpDown8.Value;
 
-            // Normale Schmiedesteine gehen bis +25, dunkle bis +10
             string steinArt = HoleText(blatt, zeile, "Verbesserung");
             int maxStufe = 25;
 
-            if (steinArt.StartsWith("Dunkle"))
+            if (steinArt.StartsWith("Dunkle") || steinArt.StartsWith("Somber"))
                 maxStufe = 10;
 
-            if (steinArt.StartsWith("Nicht"))
+            if (steinArt.StartsWith("Nicht") || steinArt.StartsWith("Cannot"))
                 maxStufe = 0;
 
             bool zuHoch = false;
@@ -1368,8 +1362,6 @@ namespace Elden_Ring
                 zuHoch = true;
             }
 
-            // Bei der höchsten Stufe ist der Grundschaden etwa 2.45-mal so hoch
-            // und die Skalierung etwa 1.5-mal so stark (Schätzung)
             double anteil = 0;
 
             if (maxStufe > 0)
@@ -1394,51 +1386,51 @@ namespace Elden_Ring
             int anfArkan = (int)HoleZahl(blatt, zeile, "Anf. ARK");
 
             zielListBox.Items.Add("--------------------------------");
-            zielListBox.Items.Add("Mit deinen Stats (geschätzt):");
+            zielListBox.Items.Add(Sprache.T("Mit deinen Stats (geschätzt):"));
 
             if (maxStufe == 0)
-                zielListBox.Items.Add("Verbesserung: nicht möglich");
+                zielListBox.Items.Add(Sprache.T("Verbesserung: nicht möglich"));
             else
-                zielListBox.Items.Add("Verbesserung: +" + stufe + " (höchstens +" + maxStufe + ")");
+                zielListBox.Items.Add(Sprache.T("Verbesserung: +") + stufe + " (" + Sprache.T("höchstens +") + maxStufe + ")");
 
             if (zuHoch)
-                zielListBox.Items.Add("Diese Waffe geht nur bis +" + maxStufe + ".");
+                zielListBox.Items.Add(Sprache.T("Diese Waffe geht nur bis +") + maxStufe + ".");
 
             bool alleErfuellt = true;
 
             if (staerke < anfStaerke)
             {
-                zielListBox.Items.Add("STR zu tief: " + staerke + " von " + anfStaerke);
+                zielListBox.Items.Add(Sprache.T("STR") + Sprache.T(" zu tief: ") + staerke + Sprache.T(" von ") + anfStaerke);
                 alleErfuellt = false;
             }
 
             if (geschick < anfGeschick)
             {
-                zielListBox.Items.Add("DEX zu tief: " + geschick + " von " + anfGeschick);
+                zielListBox.Items.Add(Sprache.T("DEX") + Sprache.T(" zu tief: ") + geschick + Sprache.T(" von ") + anfGeschick);
                 alleErfuellt = false;
             }
 
             if (intelligenz < anfIntelligenz)
             {
-                zielListBox.Items.Add("INT zu tief: " + intelligenz + " von " + anfIntelligenz);
+                zielListBox.Items.Add(Sprache.T("INT") + Sprache.T(" zu tief: ") + intelligenz + Sprache.T(" von ") + anfIntelligenz);
                 alleErfuellt = false;
             }
 
             if (glaube < anfGlaube)
             {
-                zielListBox.Items.Add("GLA zu tief: " + glaube + " von " + anfGlaube);
+                zielListBox.Items.Add(Sprache.T("GLA") + Sprache.T(" zu tief: ") + glaube + Sprache.T(" von ") + anfGlaube);
                 alleErfuellt = false;
             }
 
             if (arkan < anfArkan)
             {
-                zielListBox.Items.Add("ARK zu tief: " + arkan + " von " + anfArkan);
+                zielListBox.Items.Add(Sprache.T("ARK") + Sprache.T(" zu tief: ") + arkan + Sprache.T(" von ") + anfArkan);
                 alleErfuellt = false;
             }
 
             if (alleErfuellt)
             {
-                zielListBox.Items.Add("Anforderungen: alle erfüllt");
+                zielListBox.Items.Add(Sprache.T("Anforderungen: alle erfüllt"));
             }
 
             double bonusPhys = 0;
@@ -1463,15 +1455,15 @@ namespace Elden_Ring
 
             if (nebenSchaden > 0)
             {
-                zielListBox.Items.Add("Neben-Schaden: " + nebenSchaden.ToString("0") + " + " + bonusNeben.ToString("0") + " = " + gesamtNeben.ToString("0"));
+                zielListBox.Items.Add(Sprache.T("Neben-Schaden") + ": " + nebenSchaden.ToString("0") + " + " + bonusNeben.ToString("0") + " = " + gesamtNeben.ToString("0"));
             }
 
             if (!alleErfuellt)
             {
-                zielListBox.Items.Add("Abzug, weil Anforderungen fehlen: -40%");
+                zielListBox.Items.Add(Sprache.T("Abzug, weil Anforderungen fehlen: -40%"));
             }
 
-            zielListBox.Items.Add("Angriffskraft gesamt: " + gesamt.ToString("0"));
+            zielListBox.Items.Add(Sprache.T("Angriffskraft gesamt: ") + gesamt.ToString("0"));
         }
 
         private static double Skalierungsfaktor(string buchstabe)
@@ -1593,23 +1585,23 @@ namespace Elden_Ring
 
             if (prozent < 30)
             {
-                klasse = "Niedriges Gewicht (schnelle Ausweichrolle)";
+                klasse = Sprache.T("Niedriges Gewicht (schnelle Ausweichrolle)");
             }
             else if (prozent < 70)
             {
-                klasse = "Mittleres Gewicht (normale Ausweichrolle)";
+                klasse = Sprache.T("Mittleres Gewicht (normale Ausweichrolle)");
             }
             else if (prozent <= 100)
             {
-                klasse = "Hohes Gewicht (langsame Ausweichrolle)";
+                klasse = Sprache.T("Hohes Gewicht (langsame Ausweichrolle)");
             }
             else
             {
-                klasse = "Überladen (kein Ausweichen, nur gehen)";
+                klasse = Sprache.T("Überladen (kein Ausweichen, nur gehen)");
             }
 
-            listBox4.Items.Add("Max. Gewicht (Ausdauer " + ausdauer + "): " + maximum.ToString("0.0"));
-            listBox4.Items.Add("Belastung: " + prozent.ToString("0.0") + " %");
+            listBox4.Items.Add(Sprache.T("Max. Gewicht (Ausdauer ") + ausdauer + "): " + maximum.ToString("0.0"));
+            listBox4.Items.Add(Sprache.T("Belastung: ") + prozent.ToString("0.0") + " %");
             listBox4.Items.Add("--------------------------------");
             listBox4.Items.Add(klasse);
         }
@@ -1687,7 +1679,7 @@ namespace Elden_Ring
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Stats konnten nicht gespeichert werden:\n\n" + ex.Message);
+                MessageBox.Show(Sprache.T("Stats konnten nicht gespeichert werden:") + "\n\n" + ex.Message);
             }
         }
 
@@ -1718,7 +1710,7 @@ namespace Elden_Ring
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Stats konnten nicht geladen werden:\n\n" + ex.Message);
+                MessageBox.Show(Sprache.T("Stats konnten nicht geladen werden:") + "\n\n" + ex.Message);
             }
         }
 
@@ -1737,7 +1729,7 @@ namespace Elden_Ring
 
             return zahl;
         }
-
+        
         private static decimal StatAusText(string text)
         {
             int zahl;
@@ -1768,11 +1760,11 @@ namespace Elden_Ring
         {
             if (comboBox2.SelectedIndex == -1)
             {
-                MessageBox.Show("Bitte zuerst eine Nahkampfwaffe auswählen.");
+                MessageBox.Show(Sprache.T("Bitte zuerst eine Nahkampfwaffe auswählen."));
                 return;
             }
 
-            string kategorie = comboBox1.Text;
+            string kategorie = Sprache.Deutsch(comboBox1.Text);
             string waffe = comboBox2.SelectedItem?.ToString() ?? "";
 
             SpeichereFavorit("Nahkampf", kategorie, waffe);
@@ -1782,12 +1774,12 @@ namespace Elden_Ring
         {
             if (comboBox5.SelectedIndex == -1)
             {
-                MessageBox.Show("Bitte zuerst eine Fernkampfwaffe oder einen Katalysator auswählen.");
+                MessageBox.Show(Sprache.T("Bitte zuerst eine Fernkampfwaffe oder einen Katalysator auswählen."));
                 return;
             }
 
-            string art = comboBox3.Text;       
-            string kategorie = comboBox4.Text; 
+            string art = Sprache.Deutsch(comboBox3.Text);
+            string kategorie = Sprache.Deutsch(comboBox4.Text);
             string waffe = comboBox5.SelectedItem?.ToString() ?? "";
 
             SpeichereFavorit(art, kategorie, waffe);
@@ -1797,20 +1789,20 @@ namespace Elden_Ring
         {
             try
             {
-                bool neu = Favoriten.Hinzufuegen(art, kategorie, waffe);
+                bool neu = Favoriten.Hinzufuegen(art, kategorie, Sprache.DeutscherName(waffe));
 
                 if (neu)
                 {
-                    MessageBox.Show(waffe + " wurde zu den Favoriten hinzugefügt.", "Favoriten");
+                    MessageBox.Show(waffe + Sprache.T(" wurde zu den Favoriten hinzugefügt."), Sprache.T("Favoriten"));
                 }
                 else
                 {
-                    MessageBox.Show(waffe + " ist schon in den Favoriten.", "Favoriten");
+                    MessageBox.Show(waffe + Sprache.T(" ist schon in den Favoriten."), Sprache.T("Favoriten"));
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Favorit konnte nicht gespeichert werden:\n\n" + ex.Message);
+                MessageBox.Show(Sprache.T("Favorit konnte nicht gespeichert werden:") + "\n\n" + ex.Message);
             }
         }
         private void button4_Click(object sender, EventArgs e)
@@ -1826,7 +1818,7 @@ namespace Elden_Ring
         }
         public void ZeigeWaffe(string waffe, ListBox zielListBox)
         {
-            LadeWaffeAusExcel(waffe, zielListBox);
+            LadeWaffeAusExcel(Sprache.Name(waffe), zielListBox);
         }
 
         private void listBox3_SelectedIndexChanged(object sender, EventArgs e)
