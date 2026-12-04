@@ -56,4 +56,4 @@
 - [x] Erste paar hundert Zeilen Code ändern (HA)
 - [x] Waffenverbesserungen einfügen (HA)
 - [x] Gegner Datenbank einfügen
-- [ ] Sprache auswahl machen
+- [x] Sprache auswahl machen
