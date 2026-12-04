@@ -53,5 +53,5 @@
 
 - ## 04.12.26
 - [ ] QOF Features einfügen
-- [ ] Erste paar hundert Zeilen Code ändern
+- [x] Erste paar hundert Zeilen Code ändern
 - [x] Waffenverbesserungen einfügen
