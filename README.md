@@ -47,13 +47,21 @@
 - ## 27.11.26
 - [x] Alle Geister einfügen
 - [x] Boss Datenbank machen
-- [ ] QOF Features einfügen
+- [x] QOF Features einfügen
 - [x] Hauptmenü überarbeiten
 - heute habe ich das Design der ComboBoxen und ListBoxen geändert dass es nicht mehr von geraden Linien abgegrenzt wird somndern wie einen flüssigen Übergang von Box zum Hintergrund. Dazu habe ich auch alle Bosse im Game in die Excel Datei eingefügt mit stärken und schwächen und kurzen Beschreibungen. Dazu habe ich alle Fotos der Items eingefügt.
 
 - ## 04.12.26
-- [ ] QOF Features einfügen
+- [x] QOF Features einfügen
 - [x] Erste paar hundert Zeilen Code ändern (HA)
 - [x] Waffenverbesserungen einfügen (HA)
 - [x] Gegner Datenbank einfügen
 - [x] Sprache auswahl machen
+- Heute habe ich ein Feature eingefügt, mit dem man jetzt mit esc aus der seite gehen kann, ein Feature mit dem man eine Suchleiste hat und die letzte Suche wird gespeichert. Alle Gegner habe ich eingefügt und auf der Startseite als Auswahl gegeben. Dazu habe ich noch eine Funktion mit der man zwischen Englisch und Deutsch wechseln kann gemacht.
+
+- [ ] ## 11.12.26
+- [ ] Waffenvergleich möglichkeit
+- [ ] Ideales Gewicht
+- [ ] Checkliste für Bosse machen
+- [ ] Sortier Funktion (HA)
+- [ ] Zuffals-Build (HA)
