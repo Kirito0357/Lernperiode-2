@@ -26,32 +26,58 @@ namespace Elden_Ring
         {
             InitializeComponent();
 
-            // --------------------------------------------------
-            // Grundkonfiguration
-            // --------------------------------------------------
+            StelleGrundzustandEin();
+            MacheDesign();
+            VerbindeEreignisse();
+            PruefeExcelDatei();
+            LadeKategorien();
 
+            LadeRuestungsListe(comboBox6, "Kopfbedeckungen");
+            LadeRuestungsListe(comboBox7, "Torsos");
+            LadeRuestungsListe(comboBox8, "Armschützer");
+            LadeRuestungsListe(comboBox9, "Beinschützer");
+
+            LadeStats();
+
+            ZeigeLeereRuestung("Kopfbedeckungen");
+            ZeigeLeereRuestung("Torsos");
+            ZeigeLeereRuestung("Armschützer");
+            ZeigeLeereRuestung("Beinschützer");
+
+            AktualisiereGesamtgewicht();
+        }
+
+        // ============================================================
+        // START: WAS AM ANFANG SICHTBAR IST
+        // ============================================================
+
+        private void StelleGrundzustandEin()
+        {
             button1.Visible = true;
 
+            // Nahkampf: zuerst nur die Kategorie
             comboBox1.Visible = true;
             comboBox2.Visible = false;
+            listBox1.Visible = false;
 
+            // Fernkampf / Katalysatoren: zuerst nur die Art
             comboBox3.Visible = true;
             comboBox4.Visible = false;
             comboBox5.Visible = false;
+            listBox2.Visible = false;
 
+            // Rüstung
             comboBox6.Visible = true;
             comboBox7.Visible = true;
             comboBox8.Visible = true;
             comboBox9.Visible = true;
-
-            listBox1.Visible = false;
-            listBox2.Visible = false;
 
             listBox3.Visible = true;
             listBox5.Visible = true;
             listBox6.Visible = true;
             listBox7.Visible = true;
 
+            // In den Listen kann man nichts anklicken, nur lesen
             listBox1.HorizontalScrollbar = true;
             listBox1.SelectionMode = SelectionMode.None;
 
@@ -72,12 +98,20 @@ namespace Elden_Ring
 
             listBox7.HorizontalScrollbar = true;
             listBox7.SelectionMode = SelectionMode.None;
+        }
 
+        // ============================================================
+        // DESIGN (Elden-Ring-Stil)
+        // ============================================================
+
+        private void MacheDesign()
+        {
+            // ---------- Fenster ----------
             this.BackColor = Design.Hintergrund;
             this.DoubleBuffered = true;
             this.ResizeRedraw = true;
-            this.Paint += Form1_Paint;
 
+            // ---------- Titel und Trennlinien ----------
             label12.Font = Design.Titel;
             label12.ForeColor = Design.GoldHell;
             label12.BackColor = Color.Transparent;
@@ -89,85 +123,161 @@ namespace Elden_Ring
             linie5.BackColor = Design.GoldDunkel;
             linie6.BackColor = Design.GoldDunkel;
 
+            // ---------- Überschriften der Spalten ----------
             label1.Font = Design.Ueberschrift;
             label1.ForeColor = Design.GoldHell;
             label1.BackColor = Color.Transparent;
+
             label2.Font = Design.Ueberschrift;
             label2.ForeColor = Design.GoldHell;
             label2.BackColor = Color.Transparent;
+
             label3.Font = Design.Ueberschrift;
             label3.ForeColor = Design.GoldHell;
             label3.BackColor = Color.Transparent;
+
             label4.Font = Design.Ueberschrift;
             label4.ForeColor = Design.GoldHell;
             label4.BackColor = Color.Transparent;
+
             label5.Font = Design.Ueberschrift;
             label5.ForeColor = Design.GoldHell;
             label5.BackColor = Color.Transparent;
 
-            comboBox1.Font = Design.Text;
-            comboBox1.ForeColor = Design.Gold;
-            comboBox1.BackColor = Design.Feld;
-            comboBox2.Font = Design.Text;
-            comboBox2.ForeColor = Design.Gold;
-            comboBox2.BackColor = Design.Feld;
-            comboBox3.Font = Design.Text;
-            comboBox3.ForeColor = Design.Gold;
-            comboBox3.BackColor = Design.Feld;
-            comboBox4.Font = Design.Text;
-            comboBox4.ForeColor = Design.Gold;
-            comboBox4.BackColor = Design.Feld;
-            comboBox5.Font = Design.Text;
-            comboBox5.ForeColor = Design.Gold;
-            comboBox5.BackColor = Design.Feld;
-            comboBox6.Font = Design.Text;
-            comboBox6.ForeColor = Design.Gold;
-            comboBox6.BackColor = Design.Feld;
-            comboBox7.Font = Design.Text;
-            comboBox7.ForeColor = Design.Gold;
-            comboBox7.BackColor = Design.Feld;
-            comboBox8.Font = Design.Text;
-            comboBox8.ForeColor = Design.Gold;
-            comboBox8.BackColor = Design.Feld;
-            comboBox9.Font = Design.Text;
-            comboBox9.ForeColor = Design.Gold;
-            comboBox9.BackColor = Design.Feld;
-
+            // ---------- Beschriftungen Rüstung ----------
             label13.Font = Design.Text;
             label13.ForeColor = Design.GoldHell;
             label13.BackColor = Color.Transparent;
+
             label14.Font = Design.Text;
             label14.ForeColor = Design.GoldHell;
             label14.BackColor = Color.Transparent;
+
             label15.Font = Design.Text;
             label15.ForeColor = Design.GoldHell;
             label15.BackColor = Color.Transparent;
+
             label16.Font = Design.Text;
             label16.ForeColor = Design.GoldHell;
             label16.BackColor = Color.Transparent;
 
+            // ---------- Beschriftungen Verbesserung ----------
+            label17.Font = Design.Text;
+            label17.ForeColor = Design.GoldHell;
+            label17.BackColor = Color.Transparent;
+
+            label18.Font = Design.Text;
+            label18.ForeColor = Design.GoldHell;
+            label18.BackColor = Color.Transparent;
+
+            // ---------- Beschriftungen Stats ----------
+            label6.Font = Design.Text;
+            label6.ForeColor = Design.Gold;
+            label6.BackColor = Color.Transparent;
+
+            label7.Font = Design.Text;
+            label7.ForeColor = Design.Gold;
+            label7.BackColor = Color.Transparent;
+
+            label8.Font = Design.Text;
+            label8.ForeColor = Design.Gold;
+            label8.BackColor = Color.Transparent;
+
+            label9.Font = Design.Text;
+            label9.ForeColor = Design.Gold;
+            label9.BackColor = Color.Transparent;
+
+            label10.Font = Design.Text;
+            label10.ForeColor = Design.Gold;
+            label10.BackColor = Color.Transparent;
+
+            label11.Font = Design.Text;
+            label11.ForeColor = Design.GoldHell;
+            label11.BackColor = Color.Transparent;
+
+            // ---------- Auswahlfelder ----------
+            comboBox1.Font = Design.Text;
+            comboBox1.ForeColor = Design.Gold;
+            comboBox1.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox1);
+
+            comboBox2.Font = Design.Text;
+            comboBox2.ForeColor = Design.Gold;
+            comboBox2.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox2);
+
+            comboBox3.Font = Design.Text;
+            comboBox3.ForeColor = Design.Gold;
+            comboBox3.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox3);
+
+            comboBox4.Font = Design.Text;
+            comboBox4.ForeColor = Design.Gold;
+            comboBox4.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox4);
+
+            comboBox5.Font = Design.Text;
+            comboBox5.ForeColor = Design.Gold;
+            comboBox5.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox5);
+
+            comboBox6.Font = Design.Text;
+            comboBox6.ForeColor = Design.Gold;
+            comboBox6.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox6);
+
+            comboBox7.Font = Design.Text;
+            comboBox7.ForeColor = Design.Gold;
+            comboBox7.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox7);
+
+            comboBox8.Font = Design.Text;
+            comboBox8.ForeColor = Design.Gold;
+            comboBox8.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox8);
+
+            comboBox9.Font = Design.Text;
+            comboBox9.ForeColor = Design.Gold;
+            comboBox9.BackColor = Design.Feld;
+            Design.MacheEldenAuswahl(comboBox9);
+
+            // ---------- Listen ----------
             listBox1.Font = Design.Text;
             listBox1.ForeColor = Design.Gold;
             listBox1.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox1);
+
             listBox2.Font = Design.Text;
             listBox2.ForeColor = Design.Gold;
             listBox2.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox2);
+
             listBox3.Font = Design.Text;
             listBox3.ForeColor = Design.Gold;
             listBox3.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox3);
+
             listBox4.Font = Design.Text;
             listBox4.ForeColor = Design.Gold;
             listBox4.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox4);
+
             listBox5.Font = Design.Text;
             listBox5.ForeColor = Design.Gold;
             listBox5.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox5);
+
             listBox6.Font = Design.Text;
             listBox6.ForeColor = Design.Gold;
             listBox6.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox6);
+
             listBox7.Font = Design.Text;
             listBox7.ForeColor = Design.Gold;
             listBox7.BackColor = Design.Feld;
+            Design.MacheEldenListe(listBox7);
 
+            // ---------- Knöpfe ----------
             button1.Font = Design.Text;
             Design.MacheEldenKnopf(button1);
 
@@ -180,133 +290,117 @@ namespace Elden_Ring
             button4.Font = Design.Text;
             Design.MacheEldenKnopf(button4);
 
-            Design.MacheEldenAuswahl(comboBox1);
-            Design.MacheEldenAuswahl(comboBox2);
-            Design.MacheEldenAuswahl(comboBox3);
-            Design.MacheEldenAuswahl(comboBox4);
-            Design.MacheEldenAuswahl(comboBox5);
-            Design.MacheEldenAuswahl(comboBox6);
-            Design.MacheEldenAuswahl(comboBox7);
-            Design.MacheEldenAuswahl(comboBox8);
-            Design.MacheEldenAuswahl(comboBox9);
+            // ---------- Zahlenfelder Stats ----------
+            numericUpDown1.Font = Design.Text;
+            numericUpDown1.ForeColor = Design.Gold;
+            numericUpDown1.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown1);
 
-            Design.MacheEldenListe(listBox1);
-            Design.MacheEldenListe(listBox2);
-            Design.MacheEldenListe(listBox3);
-            Design.MacheEldenListe(listBox4);
-            Design.MacheEldenListe(listBox5);
-            Design.MacheEldenListe(listBox6);
-            Design.MacheEldenListe(listBox7);
+            numericUpDown2.Font = Design.Text;
+            numericUpDown2.ForeColor = Design.Gold;
+            numericUpDown2.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown2);
 
+            numericUpDown3.Font = Design.Text;
+            numericUpDown3.ForeColor = Design.Gold;
+            numericUpDown3.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown3);
+
+            numericUpDown4.Font = Design.Text;
+            numericUpDown4.ForeColor = Design.Gold;
+            numericUpDown4.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown4);
+
+            numericUpDown5.Font = Design.Text;
+            numericUpDown5.ForeColor = Design.Gold;
+            numericUpDown5.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown5);
+
+            numericUpDown6.Font = Design.Text;
+            numericUpDown6.ForeColor = Design.GoldHell;
+            numericUpDown6.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown6);
+
+            // ---------- Zahlenfelder Verbesserung ----------
+            numericUpDown7.Font = Design.Text;
+            numericUpDown7.ForeColor = Design.GoldHell;
+            numericUpDown7.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown7);
+
+            numericUpDown8.Font = Design.Text;
+            numericUpDown8.ForeColor = Design.GoldHell;
+            numericUpDown8.BackColor = Design.Feld;
+            Design.MacheEldenZahlenfeld(numericUpDown8);
+        }
+
+        // ============================================================
+        // EREIGNISSE (was passiert, wenn man etwas ändert)
+        // ============================================================
+
+        private void VerbindeEreignisse()
+        {
+            this.Paint += Form1_Paint;
+            this.FormClosing += Form1_FormClosing;
+
+            // Diese vier stehen nicht im Designer
             comboBox5.SelectedIndexChanged += comboBox5_SelectedIndexChanged;
             comboBox7.SelectedIndexChanged += comboBox7_SelectedIndexChanged;
             comboBox8.SelectedIndexChanged += comboBox8_SelectedIndexChanged;
             comboBox9.SelectedIndexChanged += comboBox9_SelectedIndexChanged;
 
-            // Stats: Farben
-            label6.Font = Design.Text;
-            label6.ForeColor = Design.Gold;
-            label6.BackColor = Color.Transparent;
-            label7.Font = Design.Text;
-            label7.ForeColor = Design.Gold;
-            label7.BackColor = Color.Transparent;
-            label8.Font = Design.Text;
-            label8.ForeColor = Design.Gold;
-            label8.BackColor = Color.Transparent;
-            label9.Font = Design.Text;
-            label9.ForeColor = Design.Gold;
-            label9.BackColor = Color.Transparent;
-            label10.Font = Design.Text;
-            label10.ForeColor = Design.Gold;
-            label10.BackColor = Color.Transparent;
-
-            numericUpDown1.Font = Design.Text;
-            numericUpDown1.ForeColor = Design.Gold;
-            numericUpDown1.BackColor = Design.Feld;
-            numericUpDown2.Font = Design.Text;
-            numericUpDown2.ForeColor = Design.Gold;
-            numericUpDown2.BackColor = Design.Feld;
-            numericUpDown3.Font = Design.Text;
-            numericUpDown3.ForeColor = Design.Gold;
-            numericUpDown3.BackColor = Design.Feld;
-            numericUpDown4.Font = Design.Text;
-            numericUpDown4.ForeColor = Design.Gold;
-            numericUpDown4.BackColor = Design.Feld;
-            numericUpDown5.Font = Design.Text;
-            numericUpDown5.ForeColor = Design.Gold;
-            numericUpDown5.BackColor = Design.Feld;
-
-            label11.Font = Design.Text;
-            label11.ForeColor = Design.GoldHell;
-            label11.BackColor = Color.Transparent;
-            numericUpDown6.Font = Design.Text;
-            numericUpDown6.ForeColor = Design.GoldHell;
-            numericUpDown6.BackColor = Design.Feld;
-
-            Design.MacheEldenZahlenfeld(numericUpDown1);
-            Design.MacheEldenZahlenfeld(numericUpDown2);
-            Design.MacheEldenZahlenfeld(numericUpDown3);
-            Design.MacheEldenZahlenfeld(numericUpDown4);
-            Design.MacheEldenZahlenfeld(numericUpDown5);
-            Design.MacheEldenZahlenfeld(numericUpDown6);
-
-            // Verbesserung der Waffen (+0 bis +25)
-            label17.Font = Design.Text;
-            label17.ForeColor = Design.GoldHell;
-            label17.BackColor = Color.Transparent;
-            label18.Font = Design.Text;
-            label18.ForeColor = Design.GoldHell;
-            label18.BackColor = Color.Transparent;
-
-            numericUpDown7.Font = Design.Text;
-            numericUpDown7.ForeColor = Design.GoldHell;
-            numericUpDown8.Font = Design.Text;
-            numericUpDown8.ForeColor = Design.GoldHell;
-            Design.MacheEldenZahlenfeld(numericUpDown7);
-            Design.MacheEldenZahlenfeld(numericUpDown8);
-
-            numericUpDown7.ValueChanged += StatsGeaendert;
-            numericUpDown8.ValueChanged += StatsGeaendert;
-
+            // Stats: Werte neu berechnen
             numericUpDown1.ValueChanged += StatsGeaendert;
             numericUpDown2.ValueChanged += StatsGeaendert;
             numericUpDown3.ValueChanged += StatsGeaendert;
             numericUpDown4.ValueChanged += StatsGeaendert;
             numericUpDown5.ValueChanged += StatsGeaendert;
 
+            // Ausdauer: Gewicht neu berechnen
+            numericUpDown6.ValueChanged += AusdauerGeaendert;
+
+            // Verbesserung: Werte neu berechnen
+            numericUpDown7.ValueChanged += StatsGeaendert;
+            numericUpDown8.ValueChanged += StatsGeaendert;
+
+            // Zu grosse Zahlen beim Tippen sofort korrigieren
             numericUpDown1.TextChanged += StatEingabePruefen;
             numericUpDown2.TextChanged += StatEingabePruefen;
             numericUpDown3.TextChanged += StatEingabePruefen;
             numericUpDown4.TextChanged += StatEingabePruefen;
             numericUpDown5.TextChanged += StatEingabePruefen;
-            numericUpDown6.ValueChanged += AusdauerGeaendert;
             numericUpDown6.TextChanged += StatEingabePruefen;
+            numericUpDown7.TextChanged += StatEingabePruefen;
+            numericUpDown8.TextChanged += StatEingabePruefen;
+        }
 
-            this.FormClosing += Form1_FormClosing;
+        // ============================================================
+        // EXCEL-DATEI PRÜFEN
+        // ============================================================
 
-            // --------------------------------------------------
-            // Excel-Datei prüfen
-            // --------------------------------------------------
+        private void PruefeExcelDatei()
+        {
+            if (File.Exists(excelDateiPfad))
+                return;
 
-            if (!File.Exists(excelDateiPfad))
-            {
-                MessageBox.Show(
-                    "Die Excel-Datei wurde nicht gefunden.\n\n" +
-                    "Gesuchter Pfad:\n" +
-                    excelDateiPfad +
-                    "\n\n" +
-                    "Stelle in Visual Studio bei der Excel-Datei " +
-                    "\"Kopieren, wenn neuer\" ein.",
-                    "Excel-Datei fehlt",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
-            }
+            MessageBox.Show(
+                "Die Excel-Datei wurde nicht gefunden.\n\n" +
+                "Gesuchter Pfad:\n" +
+                excelDateiPfad +
+                "\n\n" +
+                "Stelle in Visual Studio bei der Excel-Datei " +
+                "\"Kopieren, wenn neuer\" ein.",
+                "Excel-Datei fehlt",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            );
+        }
 
-            // --------------------------------------------------
-            // Kategorien laden
-            // --------------------------------------------------
+        // ============================================================
+        // KATEGORIEN
+        // ============================================================
 
+        private void LadeKategorien()
+        {
             comboBox1.Items.AddRange(new string[]
             {
                 "Dolche",
@@ -331,7 +425,8 @@ namespace Elden_Ring
                 "Schnitter",
                 "Peitschen",
                 "Fäuste",
-                "Krallen"
+                "Krallen",
+                "Fackeln"
             });
 
             comboBox3.Items.AddRange(new string[]
@@ -339,22 +434,6 @@ namespace Elden_Ring
                 "Fernkampf",
                 "Katalysatoren"
             });
-            LadeRuestungsListe(comboBox6, "Kopfbedeckungen");
-            LadeRuestungsListe(comboBox7, "Torsos");
-            LadeRuestungsListe(comboBox8, "Armschützer");
-            LadeRuestungsListe(comboBox9, "Beinschützer");
-
-            LadeStats();
-
-            // --------------------------------------------------
-            // Startanzeige
-            // --------------------------------------------------
-            ZeigeLeereRuestung("Kopfbedeckungen");
-            ZeigeLeereRuestung("Torsos");
-            ZeigeLeereRuestung("Armschützer");
-            ZeigeLeereRuestung("Beinschützer");
-
-            AktualisiereGesamtgewicht();
         }
 
         // ============================================================
@@ -401,7 +480,7 @@ namespace Elden_Ring
                         "Fäulniskristallschwert", "Miquella-Ritterschwert",
                         "Ornamentales Schwert", "Goldenes Epitaphium",
                         "Schwert von St. Trina", "Eochaids Zierde",
-                        "Schwert der geheimen Worte", "Schwert der Nacht und der flamme"
+                        "Schwert der geheimen Worte", "Schwert der Nacht und der Flamme"
                     });
                     break;
 
@@ -413,7 +492,7 @@ namespace Elden_Ring
                         "Grossschwert der Exilritter", "Gegabeltes Grossschwert",
                         "Flamberge", "Gargoyle-Grossschwert", "Gargoyle-Schwarzschwert",
                         "Unzertrennliches Schwert", "Milos-Schwert",
-                        "Henkerschwert der Marais", "Ordovis'Grossschwert",
+                        "Henkerschwert der Marais", "Ordovis' Grossschwert",
                         "Alabasterfürstenschwert", "Schüreisen des Todes",
                         "Helphens Spitzturm", "Blasphemische Klinge",
                         "Grossschwert der Goldenen Ordnung", "Dunkelmondgrossschwert",
@@ -515,7 +594,8 @@ namespace Elden_Ring
                         "Streitkolben", "Morgenstern", "Spaltaxt", "Hammer",
                         "Mönchsflammenstreitkolben", "Varrés Blumenstrauss",
                         "Horn des Gesandten", "Fliessender Noxhammer",
-                        "Beringter Finger", "Zepter des Allwissenden"
+                        "Beringter Finger", "Zepter des Allwissenden",
+                        "Marikas Hammer"
                     });
                     break;
 
@@ -612,6 +692,13 @@ namespace Elden_Ring
                     {
                         "Hakenkrallen", "Bluthundkrallen", "Schlangenzahn",
                         "Raptorkrallen"
+                    });
+                    break;
+
+                case "Fackeln":
+                    comboBox2.Items.AddRange(new string[]
+                    {
+                        "Fackel"
                     });
                     break;
             }
@@ -1232,10 +1319,11 @@ namespace Elden_Ring
 
             if (int.TryParse(feld.Text, out zahl))
             {
-                if (zahl > 99)
+                // Nicht höher als das Maximum (Stats 99, Verbesserung 25)
+                if (zahl > feld.Maximum)
                 {
-                    feld.Value = 99;
-                    feld.Text = "99";
+                    feld.Value = feld.Maximum;
+                    feld.Text = feld.Maximum.ToString();
 
                     feld.Select(feld.Text.Length, 0);
                 }
