@@ -250,6 +250,24 @@ namespace Elden_Ring
             Design.MacheEldenZahlenfeld(numericUpDown5);
             Design.MacheEldenZahlenfeld(numericUpDown6);
 
+            // Verbesserung der Waffen (+0 bis +25)
+            label17.Font = Design.Text;
+            label17.ForeColor = Design.GoldHell;
+            label17.BackColor = Color.Transparent;
+            label18.Font = Design.Text;
+            label18.ForeColor = Design.GoldHell;
+            label18.BackColor = Color.Transparent;
+
+            numericUpDown7.Font = Design.Text;
+            numericUpDown7.ForeColor = Design.GoldHell;
+            numericUpDown8.Font = Design.Text;
+            numericUpDown8.ForeColor = Design.GoldHell;
+            Design.MacheEldenZahlenfeld(numericUpDown7);
+            Design.MacheEldenZahlenfeld(numericUpDown8);
+
+            numericUpDown7.ValueChanged += StatsGeaendert;
+            numericUpDown8.ValueChanged += StatsGeaendert;
+
             numericUpDown1.ValueChanged += StatsGeaendert;
             numericUpDown2.ValueChanged += StatsGeaendert;
             numericUpDown3.ValueChanged += StatsGeaendert;
@@ -1254,6 +1272,44 @@ namespace Elden_Ring
             double phys = HoleZahl(blatt, zeile, "Phys.");
             double nebenSchaden = HoleZahl(blatt, zeile, "Neben-Schaden");
 
+            // ---------- Verbesserung ----------
+            // Nahkampfwaffe (listBox1) nimmt numericUpDown7, Fernkampf/Katalysator (listBox2) numericUpDown8
+            int stufe = (int)numericUpDown7.Value;
+
+            if (zielListBox == listBox2)
+                stufe = (int)numericUpDown8.Value;
+
+            // Normale Schmiedesteine gehen bis +25, dunkle bis +10
+            string steinArt = HoleText(blatt, zeile, "Verbesserung");
+            int maxStufe = 25;
+
+            if (steinArt.StartsWith("Dunkle"))
+                maxStufe = 10;
+
+            if (steinArt.StartsWith("Nicht"))
+                maxStufe = 0;
+
+            bool zuHoch = false;
+
+            if (stufe > maxStufe)
+            {
+                stufe = maxStufe;
+                zuHoch = true;
+            }
+
+            // Bei der höchsten Stufe ist der Grundschaden etwa 2.45-mal so hoch
+            // und die Skalierung etwa 1.5-mal so stark (Schätzung)
+            double anteil = 0;
+
+            if (maxStufe > 0)
+                anteil = (double)stufe / maxStufe;
+
+            double schadenFaktor = 1 + 1.45 * anteil;
+            double skalierungFaktor = 1 + 0.5 * anteil;
+
+            phys = phys * schadenFaktor;
+            nebenSchaden = nebenSchaden * schadenFaktor;
+
             string skalStaerke = HoleText(blatt, zeile, "Skal. STR");
             string skalGeschick = HoleText(blatt, zeile, "Skal. DEX");
             string skalIntelligenz = HoleText(blatt, zeile, "Skal. INT");
@@ -1268,6 +1324,14 @@ namespace Elden_Ring
 
             zielListBox.Items.Add("--------------------------------");
             zielListBox.Items.Add("Mit deinen Stats (geschätzt):");
+
+            if (maxStufe == 0)
+                zielListBox.Items.Add("Verbesserung: nicht möglich");
+            else
+                zielListBox.Items.Add("Verbesserung: +" + stufe + " (höchstens +" + maxStufe + ")");
+
+            if (zuHoch)
+                zielListBox.Items.Add("Diese Waffe geht nur bis +" + maxStufe + ".");
 
             bool alleErfuellt = true;
 
@@ -1307,13 +1371,13 @@ namespace Elden_Ring
             }
 
             double bonusPhys = 0;
-            bonusPhys = bonusPhys + phys * Skalierungsfaktor(skalStaerke) * StatKurve(staerke);
-            bonusPhys = bonusPhys + phys * Skalierungsfaktor(skalGeschick) * StatKurve(geschick);
+            bonusPhys = bonusPhys + phys * Skalierungsfaktor(skalStaerke) * skalierungFaktor * StatKurve(staerke);
+            bonusPhys = bonusPhys + phys * Skalierungsfaktor(skalGeschick) * skalierungFaktor * StatKurve(geschick);
 
             double bonusNeben = 0;
-            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(skalIntelligenz) * StatKurve(intelligenz);
-            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(skalGlaube) * StatKurve(glaube);
-            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(skalArkan) * StatKurve(arkan);
+            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(skalIntelligenz) * skalierungFaktor * StatKurve(intelligenz);
+            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(skalGlaube) * skalierungFaktor * StatKurve(glaube);
+            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(skalArkan) * skalierungFaktor * StatKurve(arkan);
 
             double gesamtPhys = phys + bonusPhys;
             double gesamtNeben = nebenSchaden + bonusNeben;
@@ -1534,7 +1598,9 @@ namespace Elden_Ring
                 numericUpDown3.Value.ToString(),
                 numericUpDown4.Value.ToString(),
                 numericUpDown5.Value.ToString(),
-                numericUpDown6.Value.ToString()
+                numericUpDown6.Value.ToString(),
+                numericUpDown7.Value.ToString(),
+                numericUpDown8.Value.ToString()
             };
 
             try
@@ -1572,12 +1638,38 @@ namespace Elden_Ring
                 numericUpDown4.Value = StatAusText(zeilen[3]);
                 numericUpDown5.Value = StatAusText(zeilen[4]);
                 numericUpDown6.Value = StatAusText(zeilen[5]);
+
+                // Verbesserung (steht erst in neueren stats.txt-Dateien)
+                if (zeilen.Length >= 8)
+                {
+                    numericUpDown7.Value = StufeAusText(zeilen[6]);
+                    numericUpDown8.Value = StufeAusText(zeilen[7]);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Stats konnten nicht geladen werden:\n\n" + ex.Message);
             }
-        }        private static decimal StatAusText(string text)
+        }
+
+        // Macht aus dem Text eine Verbesserungsstufe zwischen 0 und 25
+        private static decimal StufeAusText(string text)
+        {
+            int zahl;
+
+            if (!int.TryParse(text.Trim(), out zahl))
+                return 0;
+
+            if (zahl < 0)
+                zahl = 0;
+
+            if (zahl > 25)
+                zahl = 25;
+
+            return zahl;
+        }
+
+        private static decimal StatAusText(string text)
         {
             int zahl;
 
