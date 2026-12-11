@@ -60,8 +60,17 @@
 - Heute habe ich ein Feature eingefügt, mit dem man jetzt mit esc aus der seite gehen kann, ein Feature mit dem man eine Suchleiste hat und die letzte Suche wird gespeichert. Alle Gegner habe ich eingefügt und auf der Startseite als Auswahl gegeben. Dazu habe ich noch eine Funktion mit der man zwischen Englisch und Deutsch wechseln kann gemacht.
 
 -  ## 11.12.26
-- [ ] Waffenvergleich möglichkeit
+- [x] Waffenvergleich möglichkeit
 - [ ] Ideales Gewicht
 - [x] Checkliste für Bosse machen
 - [x] Sortier Funktion (HA)
 - [x] Zuffals-Build (HA)
+
+Heute habe ich eine Checkliste für Bosse eingefügt, bei der man besiegte Bosse abhaken kann. dazu habe ich noch ein Feature zum Waffenvergleich eingügt.
+- ## 18.12.26
+- [ ] Klassen Startwerte
+- [ ] Tagesherausforderung
+- [ ] Boss Tagebuch mit Toden$
+- [ ] Mehrere gespeicherte Charaktere
+- [ ] Waffen Rangliste für Statsw
+- [ ] Gerwichtsoptimierer
