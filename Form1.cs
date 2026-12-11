@@ -17,6 +17,8 @@ namespace Elden_Ring
         private readonly string KeineRuestung = Sprache.T("— Keine —");
 
         private FavoritenForm? favoritenFenster;
+        private VergleichForm? vergleichFenster;
+        private int vorgegebeneStufe = -1;
 
         private Random zufall = new Random();
 
@@ -29,12 +31,23 @@ namespace Elden_Ring
             Button zufallsKnopf = new Button();
             zufallsKnopf.Text = Sprache.T("Zufalls-Build");
             zufallsKnopf.Font = Design.Text;
-            zufallsKnopf.Location = new Point(1560, 24);
-            zufallsKnopf.Size = new Size(200, 46);
+            float faktor = Komfort.Faktor(listBox2, 380);
+            zufallsKnopf.Location = Komfort.Punkt(faktor, 1560, 24);
+            zufallsKnopf.Size = Komfort.Groesse(faktor, 200, 46);
             Design.MacheEldenKnopf(zufallsKnopf);
             zufallsKnopf.Click += ZufallsBuild_Click;
             this.Controls.Add(zufallsKnopf);
             zufallsKnopf.BringToFront();
+
+            Button vergleichKnopf = new Button();
+            vergleichKnopf.Text = Sprache.T("Waffen vergleichen");
+            vergleichKnopf.Font = Design.Text;
+            vergleichKnopf.Location = Komfort.Punkt(faktor, 1330, 24);
+            vergleichKnopf.Size = Komfort.Groesse(faktor, 215, 46);
+            Design.MacheEldenKnopf(vergleichKnopf);
+            vergleichKnopf.Click += VergleichKnopf_Click;
+            this.Controls.Add(vergleichKnopf);
+            vergleichKnopf.BringToFront();
 
             StelleGrundzustandEin();
             MacheDesign();
@@ -1345,6 +1358,11 @@ namespace Elden_Ring
             {
                 favoritenFenster.AktualisiereAnzeige();
             }
+
+            if (vergleichFenster != null && !vergleichFenster.IsDisposed)
+            {
+                vergleichFenster.AktualisiereAnzeige();
+            }
         }
         private void ZeigeWaffeMitStats(IXLWorksheet blatt, int zeile, ListBox zielListBox)
         {
@@ -1361,6 +1379,9 @@ namespace Elden_Ring
 
             if (zielListBox == listBox2)
                 stufe = (int)numericUpDown8.Value;
+
+            if (vorgegebeneStufe >= 0)
+                stufe = vorgegebeneStufe;
 
             string steinArt = HoleText(blatt, zeile, "Verbesserung");
             int maxStufe = 25;
@@ -1919,6 +1940,29 @@ namespace Elden_Ring
             }
 
             return gewaehlt;
+        }
+
+        // ============================================================
+        // WAFFENVERGLEICH
+        // ============================================================
+
+        private void VergleichKnopf_Click(object? sender, EventArgs e)
+        {
+            if (vergleichFenster != null && !vergleichFenster.IsDisposed)
+            {
+                vergleichFenster.Activate();
+                return;
+            }
+
+            vergleichFenster = new VergleichForm(this);
+            vergleichFenster.Show(this);
+        }
+
+        public void ZeigeWaffeMitStufe(string waffe, ListBox zielListBox, int stufe)
+        {
+            vorgegebeneStufe = stufe;
+            LadeWaffeAusExcel(waffe, zielListBox);
+            vorgegebeneStufe = -1;
         }
 
         public void ZeigeWaffe(string waffe, ListBox zielListBox)
