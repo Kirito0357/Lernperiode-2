@@ -63,5 +63,5 @@
 - [ ] Waffenvergleich möglichkeit
 - [ ] Ideales Gewicht
 - [ ] Checkliste für Bosse machen
-- [ ] Sortier Funktion (HA)
-- [ ] Zuffals-Build (HA)
+- [x] Sortier Funktion (HA)
+- [x] Zuffals-Build (HA)
