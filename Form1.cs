@@ -18,11 +18,23 @@ namespace Elden_Ring
 
         private FavoritenForm? favoritenFenster;
 
+        private Random zufall = new Random();
+
         public Form1()
         {
             InitializeComponent();
             Sprache.UebersetzeFenster(this);
             Komfort.Einrichten(this, listBox1, listBox2, listBox3, listBox5, listBox6, listBox7, listBox4);
+
+            Button zufallsKnopf = new Button();
+            zufallsKnopf.Text = Sprache.T("Zufalls-Build");
+            zufallsKnopf.Font = Design.Text;
+            zufallsKnopf.Location = new Point(1560, 24);
+            zufallsKnopf.Size = new Size(200, 46);
+            Design.MacheEldenKnopf(zufallsKnopf);
+            zufallsKnopf.Click += ZufallsBuild_Click;
+            this.Controls.Add(zufallsKnopf);
+            zufallsKnopf.BringToFront();
 
             StelleGrundzustandEin();
             MacheDesign();
@@ -44,7 +56,6 @@ namespace Elden_Ring
 
             AktualisiereGesamtgewicht();
         }
-
 
         private void StelleGrundzustandEin()
         {
@@ -313,7 +324,6 @@ namespace Elden_Ring
             Design.MacheEldenZahlenfeld(numericUpDown8);
         }
 
-
         private void VerbindeEreignisse()
         {
             this.Paint += Form1_Paint;
@@ -400,6 +410,7 @@ namespace Elden_Ring
                 "Fackeln"
             });
             Sprache.UebersetzeListe(comboBox1);
+            Komfort.Sortiere(comboBox1, false);
 
             comboBox3.Items.AddRange(new string[]
             {
@@ -407,6 +418,7 @@ namespace Elden_Ring
                 "Katalysatoren"
             });
             Sprache.UebersetzeListe(comboBox3);
+            Komfort.Sortiere(comboBox3, false);
         }
 
         // ============================================================
@@ -677,6 +689,7 @@ namespace Elden_Ring
             }
 
             Sprache.UebersetzeNamen(comboBox2);
+            Komfort.Sortiere(comboBox2, false);
         }
 
         // ============================================================
@@ -854,6 +867,7 @@ namespace Elden_Ring
             }
 
             Sprache.UebersetzeListe(comboBox4);
+            Komfort.Sortiere(comboBox4, false);
         }
 
         private void comboBox4_SelectedIndexChanged(object sender, EventArgs e)
@@ -943,6 +957,7 @@ namespace Elden_Ring
             }
 
             Sprache.UebersetzeNamen(comboBox5);
+            Komfort.Sortiere(comboBox5, false);
         }
 
         private void comboBox5_SelectedIndexChanged(object sender, EventArgs e)
@@ -988,6 +1003,8 @@ namespace Elden_Ring
                         if (!string.IsNullOrWhiteSpace(name))
                             box.Items.Add(name);
                     }
+
+                    Komfort.Sortiere(box, true);
                 }
             }
             catch (Exception ex)
@@ -1729,7 +1746,7 @@ namespace Elden_Ring
 
             return zahl;
         }
-        
+
         private static decimal StatAusText(string text)
         {
             int zahl;
@@ -1748,7 +1765,6 @@ namespace Elden_Ring
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            
             this.Close();
         }
 
@@ -1816,6 +1832,95 @@ namespace Elden_Ring
             favoritenFenster = new FavoritenForm(this);
             favoritenFenster.Show(this);
         }
+        // ============================================================
+        // ZUFALLS-BUILD
+        // ============================================================
+
+        private void ZufallsBuild_Click(object? sender, EventArgs e)
+        {
+            comboBox1.SelectedIndex = zufall.Next(comboBox1.Items.Count);
+
+            if (comboBox2.Items.Count > 0)
+                comboBox2.SelectedIndex = zufall.Next(comboBox2.Items.Count);
+
+            comboBox3.SelectedIndex = zufall.Next(comboBox3.Items.Count);
+
+            if (comboBox4.Items.Count > 0)
+                comboBox4.SelectedIndex = zufall.Next(comboBox4.Items.Count);
+
+            if (comboBox5.Items.Count > 0)
+                comboBox5.SelectedIndex = zufall.Next(comboBox5.Items.Count);
+
+            WaehleZufaelligeRuestung(comboBox6);
+            WaehleZufaelligeRuestung(comboBox7);
+            WaehleZufaelligeRuestung(comboBox8);
+            WaehleZufaelligeRuestung(comboBox9);
+
+            List<string> talismane = ZufaelligeNamen("Talismane", 4);
+            List<string> geisterasche = ZufaelligeNamen("Geisteraschen", 1);
+
+            string text = "";
+            text = text + Sprache.T("Nahkampfwaffe") + ": " + comboBox2.Text + "\n";
+            text = text + Sprache.T("Fernkampf / Katalysator") + ": " + comboBox5.Text + "\n";
+            text = text + "\n";
+            text = text + Sprache.T("Kopfbedeckung") + ": " + comboBox6.Text + "\n";
+            text = text + Sprache.T("Brustschutz") + ": " + comboBox7.Text + "\n";
+            text = text + Sprache.T("Armpanzerung") + ": " + comboBox8.Text + "\n";
+            text = text + Sprache.T("Beinschutz") + ": " + comboBox9.Text + "\n";
+            text = text + "\n";
+            text = text + Sprache.T("Talismane") + ": " + string.Join(", ", talismane) + "\n";
+            text = text + Sprache.T("Geisterasche") + ": " + string.Join(", ", geisterasche);
+
+            MessageBox.Show(text, Sprache.T("Dein Zufalls-Build"));
+        }
+
+        private void WaehleZufaelligeRuestung(ComboBox box)
+        {
+            if (box.Items.Count > 1)
+                box.SelectedIndex = zufall.Next(1, box.Items.Count);
+        }
+
+        private List<string> ZufaelligeNamen(string blattName, int anzahl)
+        {
+            List<string> alleNamen = new List<string>();
+            List<string> gewaehlt = new List<string>();
+
+            if (!File.Exists(excelDateiPfad))
+                return gewaehlt;
+
+            try
+            {
+                using (XLWorkbook workbook = OeffneExcel())
+                {
+                    if (!workbook.TryGetWorksheet(blattName, out IXLWorksheet blatt))
+                        return gewaehlt;
+
+                    int letzteZeile = blatt.LastRowUsed()?.RowNumber() ?? 3;
+
+                    for (int zeile = 4; zeile <= letzteZeile; zeile++)
+                    {
+                        string name = blatt.Cell(zeile, 1).GetString().Trim();
+
+                        if (name != "")
+                            alleNamen.Add(name);
+                    }
+                }
+            }
+            catch
+            {
+                return gewaehlt;
+            }
+
+            while (gewaehlt.Count < anzahl && alleNamen.Count > 0)
+            {
+                int nummer = zufall.Next(alleNamen.Count);
+                gewaehlt.Add(alleNamen[nummer]);
+                alleNamen.RemoveAt(nummer);
+            }
+
+            return gewaehlt;
+        }
+
         public void ZeigeWaffe(string waffe, ListBox zielListBox)
         {
             LadeWaffeAusExcel(Sprache.Name(waffe), zielListBox);
