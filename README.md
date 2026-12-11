@@ -70,7 +70,7 @@ Heute habe ich eine Checkliste für Bosse eingefügt, bei der man besiegte Bosse
 - ## 18.12.26
 - [ ] Klassen Startwerte
 - [ ] Tagesherausforderung
-- [ ] Boss Tagebuch mit Toden$
+- [ ] Boss Tagebuch mit Toden
 - [ ] Mehrere gespeicherte Charaktere
-- [ ] Waffen Rangliste für Statsw
+- [ ] Waffen Rangliste für Stats
 - [ ] Gerwichtsoptimierer
