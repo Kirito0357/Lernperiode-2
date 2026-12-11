@@ -62,6 +62,6 @@
 -  ## 11.12.26
 - [ ] Waffenvergleich möglichkeit
 - [ ] Ideales Gewicht
-- [ ] Checkliste für Bosse machen
+- [x] Checkliste für Bosse machen
 - [x] Sortier Funktion (HA)
 - [x] Zuffals-Build (HA)
