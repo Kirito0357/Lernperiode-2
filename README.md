@@ -13,6 +13,7 @@ Waffen kann man als Favorit speichern und im Favoriten-Fenster mit den aktuellen
 In den Fenstern Bosse, Gegner und Nutz-Items gibt es ein Suchfeld. Bei nur einem Treffer wird er direkt angezeigt. Alle Listen sind alphabetisch sortiert. Mit Esc schliesst man ein Fenster, und mit Strg+C kopiert man die angezeigten Infos. Die Bilder werden beim Anzeigen aus dem Elden Ring Wiki geladen, darum braucht man dafür Internet.
 
 Man kann mehrere Charaktere anlegen. Jeder Charakter hat eigene Stats, Favoriten, besiegte Bosse, Tode und Tagesherausforderungen. Diese Daten werden unter `%APPDATA%\Elden Ring Datenbank\` als Textdateien gespeichert. Die Daten selbst stehen in `Waffen_Datenbank Offiziell.xlsx` und `Waffen_Datenbank Englisch.xlsx`, die beide neben dem Programm liegen müssen.
+
 <img width="383" height="296" alt="image" src="https://github.com/user-attachments/assets/c51dc376-c39a-419d-b81e-65bc0585cd7e" />
 
 ## 16.10.26 
