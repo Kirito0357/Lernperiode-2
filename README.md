@@ -68,9 +68,9 @@
 
 Heute habe ich eine Checkliste für Bosse eingefügt, bei der man besiegte Bosse abhaken kann. dazu habe ich noch ein Feature zum Waffenvergleich eingügt.
 - ## 18.12.26
-- [ ] Klassen Startwerte
-- [ ] Tagesherausforderung
-- [ ] Boss Tagebuch mit Toden
-- [ ] Mehrere gespeicherte Charaktere
-- [ ] Waffen Rangliste für Stats
-- [ ] Gerwichtsoptimierer
+- [x] Klassen Startwerte
+- [x] Tagesherausforderung
+- [x] Boss Tagebuch mit Toden
+- [x] Mehrere gespeicherte Charaktere
+- [x] Waffen Rangliste für Stats
+- [x] Gerwichtsoptimierer
