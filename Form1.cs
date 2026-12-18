@@ -20,7 +20,7 @@ namespace Elden_Ring
         private VergleichForm? vergleichFenster;
         private int vorgegebeneStufe = -1;
 
-        private Random zufall = new Random();
+        private ComboBox klassenBox = new ComboBox();
 
         public Form1()
         {
@@ -28,26 +28,62 @@ namespace Elden_Ring
             Sprache.UebersetzeFenster(this);
             Komfort.Einrichten(this, listBox1, listBox2, listBox3, listBox5, listBox6, listBox7, listBox4);
 
-            Button zufallsKnopf = new Button();
-            zufallsKnopf.Text = Sprache.T("Zufalls-Build");
-            zufallsKnopf.Font = Design.Text;
             float faktor = Komfort.Faktor(listBox2, 380);
-            zufallsKnopf.Location = Komfort.Punkt(faktor, 1560, 24);
-            zufallsKnopf.Size = Komfort.Groesse(faktor, 200, 46);
-            Design.MacheEldenKnopf(zufallsKnopf);
-            zufallsKnopf.Click += ZufallsBuild_Click;
-            this.Controls.Add(zufallsKnopf);
-            zufallsKnopf.BringToFront();
+            float faktorY = Komfort.FaktorHoehe(label5, 34);
 
             Button vergleichKnopf = new Button();
             vergleichKnopf.Text = Sprache.T("Waffen vergleichen");
             vergleichKnopf.Font = Design.Text;
-            vergleichKnopf.Location = Komfort.Punkt(faktor, 1330, 24);
-            vergleichKnopf.Size = Komfort.Groesse(faktor, 215, 46);
+            vergleichKnopf.Location = Komfort.Punkt(faktor, faktorY, 1550, 24);
+            vergleichKnopf.Size = Komfort.Groesse(faktor, faktorY, 210, 46);
             Design.MacheEldenKnopf(vergleichKnopf);
             vergleichKnopf.Click += VergleichKnopf_Click;
             this.Controls.Add(vergleichKnopf);
             vergleichKnopf.BringToFront();
+
+            Button ranglisteKnopf = new Button();
+            ranglisteKnopf.Text = Sprache.T("Top 10 Waffen");
+            ranglisteKnopf.Font = Design.Text;
+            ranglisteKnopf.Location = Komfort.Punkt(faktor, faktorY, 1335, 24);
+            ranglisteKnopf.Size = Komfort.Groesse(faktor, faktorY, 200, 46);
+            Design.MacheEldenKnopf(ranglisteKnopf);
+            ranglisteKnopf.Click += RanglisteKnopf_Click;
+            this.Controls.Add(ranglisteKnopf);
+            ranglisteKnopf.BringToFront();
+
+            Button optimierKnopf = new Button();
+            optimierKnopf.Text = Sprache.T("Rüstung optimieren");
+            optimierKnopf.Font = Design.Text;
+            optimierKnopf.Location = Komfort.Punkt(faktor, faktorY, 1080, 24);
+            optimierKnopf.Size = Komfort.Groesse(faktor, faktorY, 240, 46);
+            Design.MacheEldenKnopf(optimierKnopf);
+            optimierKnopf.Click += OptimierKnopf_Click;
+            this.Controls.Add(optimierKnopf);
+            optimierKnopf.BringToFront();
+
+            klassenBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            klassenBox.FlatStyle = FlatStyle.Flat;
+            klassenBox.Font = Design.Text;
+            klassenBox.ForeColor = Design.Gold;
+            klassenBox.BackColor = Design.Feld;
+            klassenBox.Location = Komfort.Punkt(faktor, faktorY, 175, 684);
+            klassenBox.Size = Komfort.Groesse(faktor, faktorY, 215, 33);
+            klassenBox.Items.Add(Sprache.T("— Startklasse —"));
+            klassenBox.Items.Add(Sprache.T("Vagabund"));
+            klassenBox.Items.Add(Sprache.T("Krieger"));
+            klassenBox.Items.Add(Sprache.T("Held"));
+            klassenBox.Items.Add(Sprache.T("Bandit"));
+            klassenBox.Items.Add(Sprache.T("Astrologe"));
+            klassenBox.Items.Add(Sprache.T("Prophet"));
+            klassenBox.Items.Add(Sprache.T("Samurai"));
+            klassenBox.Items.Add(Sprache.T("Gefangener"));
+            klassenBox.Items.Add(Sprache.T("Bekenner"));
+            klassenBox.Items.Add(Sprache.T("Elender"));
+            klassenBox.SelectedIndex = 0;
+            Design.MacheEldenAuswahl(klassenBox);
+            klassenBox.SelectedIndexChanged += KlassenBox_SelectedIndexChanged;
+            this.Controls.Add(klassenBox);
+            klassenBox.BringToFront();
 
             StelleGrundzustandEin();
             MacheDesign();
@@ -126,6 +162,7 @@ namespace Elden_Ring
             this.ResizeRedraw = true;
 
             label12.Font = Design.Titel;
+            label12.TextAlign = ContentAlignment.MiddleLeft;
             label12.ForeColor = Design.GoldHell;
             label12.BackColor = Color.Transparent;
 
@@ -1678,12 +1715,7 @@ namespace Elden_Ring
         // STATS SPEICHERN
         // ============================================================
 
-        private readonly string statsDateiPfad =
-            Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "Elden Ring Datenbank",
-                "stats.txt"
-            );
+        private readonly string statsDateiPfad = Charakter.Datei("stats.txt");
 
         private void Form1_FormClosing(object? sender, FormClosingEventArgs e)
         {
@@ -1854,95 +1886,6 @@ namespace Elden_Ring
             favoritenFenster.Show(this);
         }
         // ============================================================
-        // ZUFALLS-BUILD
-        // ============================================================
-
-        private void ZufallsBuild_Click(object? sender, EventArgs e)
-        {
-            comboBox1.SelectedIndex = zufall.Next(comboBox1.Items.Count);
-
-            if (comboBox2.Items.Count > 0)
-                comboBox2.SelectedIndex = zufall.Next(comboBox2.Items.Count);
-
-            comboBox3.SelectedIndex = zufall.Next(comboBox3.Items.Count);
-
-            if (comboBox4.Items.Count > 0)
-                comboBox4.SelectedIndex = zufall.Next(comboBox4.Items.Count);
-
-            if (comboBox5.Items.Count > 0)
-                comboBox5.SelectedIndex = zufall.Next(comboBox5.Items.Count);
-
-            WaehleZufaelligeRuestung(comboBox6);
-            WaehleZufaelligeRuestung(comboBox7);
-            WaehleZufaelligeRuestung(comboBox8);
-            WaehleZufaelligeRuestung(comboBox9);
-
-            List<string> talismane = ZufaelligeNamen("Talismane", 4);
-            List<string> geisterasche = ZufaelligeNamen("Geisteraschen", 1);
-
-            string text = "";
-            text = text + Sprache.T("Nahkampfwaffe") + ": " + comboBox2.Text + "\n";
-            text = text + Sprache.T("Fernkampf / Katalysator") + ": " + comboBox5.Text + "\n";
-            text = text + "\n";
-            text = text + Sprache.T("Kopfbedeckung") + ": " + comboBox6.Text + "\n";
-            text = text + Sprache.T("Brustschutz") + ": " + comboBox7.Text + "\n";
-            text = text + Sprache.T("Armpanzerung") + ": " + comboBox8.Text + "\n";
-            text = text + Sprache.T("Beinschutz") + ": " + comboBox9.Text + "\n";
-            text = text + "\n";
-            text = text + Sprache.T("Talismane") + ": " + string.Join(", ", talismane) + "\n";
-            text = text + Sprache.T("Geisterasche") + ": " + string.Join(", ", geisterasche);
-
-            MessageBox.Show(text, Sprache.T("Dein Zufalls-Build"));
-        }
-
-        private void WaehleZufaelligeRuestung(ComboBox box)
-        {
-            if (box.Items.Count > 1)
-                box.SelectedIndex = zufall.Next(1, box.Items.Count);
-        }
-
-        private List<string> ZufaelligeNamen(string blattName, int anzahl)
-        {
-            List<string> alleNamen = new List<string>();
-            List<string> gewaehlt = new List<string>();
-
-            if (!File.Exists(excelDateiPfad))
-                return gewaehlt;
-
-            try
-            {
-                using (XLWorkbook workbook = OeffneExcel())
-                {
-                    if (!workbook.TryGetWorksheet(blattName, out IXLWorksheet blatt))
-                        return gewaehlt;
-
-                    int letzteZeile = blatt.LastRowUsed()?.RowNumber() ?? 3;
-
-                    for (int zeile = 4; zeile <= letzteZeile; zeile++)
-                    {
-                        string name = blatt.Cell(zeile, 1).GetString().Trim();
-
-                        if (name != "")
-                            alleNamen.Add(name);
-                    }
-                }
-            }
-            catch
-            {
-                return gewaehlt;
-            }
-
-            while (gewaehlt.Count < anzahl && alleNamen.Count > 0)
-            {
-                int nummer = zufall.Next(alleNamen.Count);
-                gewaehlt.Add(alleNamen[nummer]);
-                alleNamen.RemoveAt(nummer);
-            }
-
-            return gewaehlt;
-        }
-
-        // ============================================================
         // WAFFENVERGLEICH
         // ============================================================
 
@@ -1956,6 +1899,324 @@ namespace Elden_Ring
 
             vergleichFenster = new VergleichForm(this);
             vergleichFenster.Show(this);
+        }
+
+        // ============================================================
+        // STARTKLASSEN
+        // ============================================================
+
+        private void KlassenBox_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            string klasse = Sprache.Deutsch(klassenBox.Text);
+
+            if (klasse == "Vagabund") SetzeStats(14, 13, 9, 9, 7, 11);
+            if (klasse == "Krieger") SetzeStats(10, 16, 10, 8, 9, 11);
+            if (klasse == "Held") SetzeStats(16, 9, 7, 8, 11, 12);
+            if (klasse == "Bandit") SetzeStats(9, 13, 9, 8, 14, 10);
+            if (klasse == "Astrologe") SetzeStats(8, 12, 16, 7, 9, 9);
+            if (klasse == "Prophet") SetzeStats(11, 10, 7, 16, 10, 8);
+            if (klasse == "Samurai") SetzeStats(12, 15, 9, 8, 8, 13);
+            if (klasse == "Gefangener") SetzeStats(11, 14, 14, 6, 9, 11);
+            if (klasse == "Bekenner") SetzeStats(12, 12, 9, 14, 9, 10);
+            if (klasse == "Elender") SetzeStats(10, 10, 10, 10, 10, 10);
+        }
+
+        private void SetzeStats(int staerke, int geschick, int intelligenz, int glaube, int arkan, int ausdauer)
+        {
+            numericUpDown1.Value = staerke;
+            numericUpDown2.Value = geschick;
+            numericUpDown3.Value = intelligenz;
+            numericUpDown4.Value = glaube;
+            numericUpDown5.Value = arkan;
+            numericUpDown6.Value = ausdauer;
+        }
+
+        // ============================================================
+        // TOP 10 WAFFEN FÜR DEINE STATS
+        // ============================================================
+
+        private double BerechneAngriffskraft(IXLWorksheet blatt, int zeile, int stufe, out bool alleErfuellt)
+        {
+            int staerke = (int)numericUpDown1.Value;
+            int geschick = (int)numericUpDown2.Value;
+            int intelligenz = (int)numericUpDown3.Value;
+            int glaube = (int)numericUpDown4.Value;
+            int arkan = (int)numericUpDown5.Value;
+
+            double phys = HoleZahl(blatt, zeile, "Phys.");
+            double nebenSchaden = HoleZahl(blatt, zeile, "Neben-Schaden");
+
+            string steinArt = HoleText(blatt, zeile, "Verbesserung");
+            int maxStufe = 25;
+
+            if (steinArt.StartsWith("Dunkle") || steinArt.StartsWith("Somber"))
+                maxStufe = 10;
+
+            if (steinArt.StartsWith("Nicht") || steinArt.StartsWith("Cannot"))
+                maxStufe = 0;
+
+            if (stufe > maxStufe)
+                stufe = maxStufe;
+
+            double anteil = 0;
+
+            if (maxStufe > 0)
+                anteil = (double)stufe / maxStufe;
+
+            double schadenFaktor = 1 + 1.45 * anteil;
+            double skalierungFaktor = 1 + 0.5 * anteil;
+
+            phys = phys * schadenFaktor;
+            nebenSchaden = nebenSchaden * schadenFaktor;
+
+            alleErfuellt = true;
+
+            if (staerke < (int)HoleZahl(blatt, zeile, "Anf. STR")) alleErfuellt = false;
+            if (geschick < (int)HoleZahl(blatt, zeile, "Anf. DEX")) alleErfuellt = false;
+            if (intelligenz < (int)HoleZahl(blatt, zeile, "Anf. INT")) alleErfuellt = false;
+            if (glaube < (int)HoleZahl(blatt, zeile, "Anf. GLA")) alleErfuellt = false;
+            if (arkan < (int)HoleZahl(blatt, zeile, "Anf. ARK")) alleErfuellt = false;
+
+            double bonusPhys = 0;
+            bonusPhys = bonusPhys + phys * Skalierungsfaktor(HoleText(blatt, zeile, "Skal. STR")) * skalierungFaktor * StatKurve(staerke);
+            bonusPhys = bonusPhys + phys * Skalierungsfaktor(HoleText(blatt, zeile, "Skal. DEX")) * skalierungFaktor * StatKurve(geschick);
+
+            double bonusNeben = 0;
+            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(HoleText(blatt, zeile, "Skal. INT")) * skalierungFaktor * StatKurve(intelligenz);
+            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(HoleText(blatt, zeile, "Skal. GLA")) * skalierungFaktor * StatKurve(glaube);
+            bonusNeben = bonusNeben + nebenSchaden * Skalierungsfaktor(HoleText(blatt, zeile, "Skal. ARK")) * skalierungFaktor * StatKurve(arkan);
+
+            double gesamt = phys + bonusPhys + nebenSchaden + bonusNeben;
+
+            if (!alleErfuellt)
+                gesamt = gesamt * 0.6;
+
+            return gesamt;
+        }
+
+        private void RanglisteKnopf_Click(object? sender, EventArgs e)
+        {
+            if (!File.Exists(excelDateiPfad))
+                return;
+
+            List<string> namen = new List<string>();
+            List<double> werte = new List<double>();
+
+            int stufe = (int)numericUpDown7.Value;
+
+            try
+            {
+                using (XLWorkbook workbook = OeffneExcel())
+                {
+                    foreach (IXLWorksheet blatt in workbook.Worksheets)
+                    {
+                        if (blatt.Cell(3, 1).GetString().Trim() != "Waffe")
+                            continue;
+
+                        int letzteZeile = blatt.LastRowUsed()?.RowNumber() ?? 3;
+
+                        for (int zeile = 4; zeile <= letzteZeile; zeile++)
+                        {
+                            string name = blatt.Cell(zeile, 1).GetString().Trim();
+
+                            if (name == "")
+                                continue;
+
+                            bool alleErfuellt;
+                            double wert = BerechneAngriffskraft(blatt, zeile, stufe, out alleErfuellt);
+
+                            if (!alleErfuellt)
+                                continue;
+
+                            int stelle = 0;
+
+                            while (stelle < werte.Count && werte[stelle] >= wert)
+                                stelle++;
+
+                            namen.Insert(stelle, name);
+                            werte.Insert(stelle, wert);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Sprache.T("Fehler beim Lesen der Excel-Datei:") + "\n\n" + ex.Message);
+                return;
+            }
+
+            string text = Sprache.T("Mit deinen Stats und Verbesserung +") + stufe + ":\n\n";
+
+            if (namen.Count == 0)
+                text = text + Sprache.T("Du erfüllst bei keiner Waffe alle Anforderungen.");
+
+            for (int i = 0; i < namen.Count && i < 10; i++)
+            {
+                text = text + (i + 1) + ". " + namen[i] + " – " + werte[i].ToString("0") + "\n";
+            }
+
+            MessageBox.Show(text, Sprache.T("Top 10 Waffen"));
+        }
+
+        // ============================================================
+        // RÜSTUNG OPTIMIEREN
+        // ============================================================
+
+        private void OptimierKnopf_Click(object? sender, EventArgs e)
+        {
+            string[] optionen =
+            {
+                Sprache.T("Leicht (schnelle Ausweichrolle)"),
+                Sprache.T("Mittel (normale Ausweichrolle)"),
+                Sprache.T("Schwer (langsame Ausweichrolle)")
+            };
+
+            int wahl = Komfort.Auswahl(this, Sprache.T("Rüstung optimieren"), Sprache.T("Welche Gewichtsklasse möchtest du haben?"), optionen);
+
+            if (wahl == -1 || !File.Exists(excelDateiPfad))
+                return;
+
+            double grenze = 0.299;
+
+            if (wahl == 1)
+                grenze = 0.699;
+
+            if (wahl == 2)
+                grenze = 1.0;
+
+            double erlaubt = MaximalesGewicht((int)numericUpDown6.Value) * grenze;
+
+            List<string>[] namen = new List<string>[4];
+            List<int>[] gewichte = new List<int>[4];
+            List<double>[] abwehr = new List<double>[4];
+            string[] blaetter = { "Kopfbedeckungen", "Torsos", "Armschützer", "Beinschützer" };
+
+            try
+            {
+                using (XLWorkbook workbook = OeffneExcel())
+                {
+                    if (comboBox2.SelectedIndex != -1)
+                        erlaubt = erlaubt - (HoleGewicht(workbook, comboBox2.Text, null) ?? 0);
+
+                    if (comboBox5.SelectedIndex != -1)
+                        erlaubt = erlaubt - (HoleGewicht(workbook, comboBox5.Text, null) ?? 0);
+
+                    for (int teil = 0; teil < 4; teil++)
+                    {
+                        namen[teil] = new List<string>();
+                        gewichte[teil] = new List<int>();
+                        abwehr[teil] = new List<double>();
+
+                        namen[teil].Add(KeineRuestung);
+                        gewichte[teil].Add(0);
+                        abwehr[teil].Add(0);
+
+                        if (!workbook.TryGetWorksheet(blaetter[teil], out IXLWorksheet blatt))
+                            continue;
+
+                        int letzteZeile = blatt.LastRowUsed()?.RowNumber() ?? 3;
+
+                        for (int zeile = 4; zeile <= letzteZeile; zeile++)
+                        {
+                            string name = blatt.Cell(zeile, 1).GetString().Trim();
+
+                            if (name == "")
+                                continue;
+
+                            namen[teil].Add(name);
+                            gewichte[teil].Add((int)Math.Ceiling(HoleZahl(blatt, zeile, "Gewicht") * 10));
+                            abwehr[teil].Add(HoleZahl(blatt, zeile, "Phys."));
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Sprache.T("Fehler beim Lesen der Excel-Datei:") + "\n\n" + ex.Message);
+                return;
+            }
+
+            int budget = (int)Math.Floor(erlaubt * 10);
+
+            if (budget < 0)
+            {
+                MessageBox.Show(Sprache.T("Schon deine Waffen sind zu schwer für diese Gewichtsklasse."));
+                return;
+            }
+
+            double[] besteArmBein = new double[budget + 1];
+            int[] besteArm = new int[budget + 1];
+            int[] bestesBein = new int[budget + 1];
+
+            for (int arm = 0; arm < namen[2].Count; arm++)
+            {
+                for (int bein = 0; bein < namen[3].Count; bein++)
+                {
+                    int gewicht = gewichte[2][arm] + gewichte[3][bein];
+
+                    if (gewicht > budget)
+                        continue;
+
+                    double wert = abwehr[2][arm] + abwehr[3][bein];
+
+                    if (wert > besteArmBein[gewicht])
+                    {
+                        besteArmBein[gewicht] = wert;
+                        besteArm[gewicht] = arm;
+                        bestesBein[gewicht] = bein;
+                    }
+                }
+            }
+
+            for (int gewicht = 1; gewicht <= budget; gewicht++)
+            {
+                if (besteArmBein[gewicht - 1] > besteArmBein[gewicht])
+                {
+                    besteArmBein[gewicht] = besteArmBein[gewicht - 1];
+                    besteArm[gewicht] = besteArm[gewicht - 1];
+                    bestesBein[gewicht] = bestesBein[gewicht - 1];
+                }
+            }
+
+            double besterWert = -1;
+            int[] beste = { 0, 0, 0, 0 };
+
+            for (int kopf = 0; kopf < namen[0].Count; kopf++)
+            {
+                for (int torso = 0; torso < namen[1].Count; torso++)
+                {
+                    int rest = budget - gewichte[0][kopf] - gewichte[1][torso];
+
+                    if (rest < 0)
+                        continue;
+
+                    double wert = abwehr[0][kopf] + abwehr[1][torso] + besteArmBein[rest];
+
+                    if (wert > besterWert)
+                    {
+                        besterWert = wert;
+                        beste[0] = kopf;
+                        beste[1] = torso;
+                        beste[2] = besteArm[rest];
+                        beste[3] = bestesBein[rest];
+                    }
+                }
+            }
+
+            comboBox6.SelectedItem = namen[0][beste[0]];
+            comboBox7.SelectedItem = namen[1][beste[1]];
+            comboBox8.SelectedItem = namen[2][beste[2]];
+            comboBox9.SelectedItem = namen[3][beste[3]];
+
+            MessageBox.Show(
+                Sprache.T("Die Rüstung mit der höchsten physischen Abwehr wurde ausgewählt.") + "\n\n" +
+                Sprache.T("Kopfbedeckung") + ": " + namen[0][beste[0]] + "\n" +
+                Sprache.T("Brustschutz") + ": " + namen[1][beste[1]] + "\n" +
+                Sprache.T("Armpanzerung") + ": " + namen[2][beste[2]] + "\n" +
+                Sprache.T("Beinschutz") + ": " + namen[3][beste[3]] + "\n\n" +
+                Sprache.T("Phys.") + ": " + besterWert.ToString("0.0"),
+                Sprache.T("Rüstung optimieren")
+            );
         }
 
         public void ZeigeWaffeMitStufe(string waffe, ListBox zielListBox, int stufe)
