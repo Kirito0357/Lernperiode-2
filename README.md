@@ -1,4 +1,19 @@
+
+
 # Lernperiode-2
+
+# Fertiges Programm
+
+Mein Programm ist eine Datenbank für Elden Ring. Im Hauptmenü kann man zwischen Ausrüstung, Nutz-Items, Bossen, Gegnern und dem Zufalls-Build wählen. Alle Daten kommen aus einer Excel-Datei. Es gibt eine deutsche und eine englische Version, und mit dem Knopf «English» / «Deutsch» wechselt man die Sprache. Die gewählte Sprache bleibt gespeichert.
+
+Im Ausrüstungs-Fenster wählt man eine Nahkampfwaffe, eine Fernkampfwaffe oder einen Katalysator und vier Rüstungsteile. Mit den eigenen Stats und der Verbesserungsstufe berechnet das Programm die Angriffskraft. Die Werte sind eine Schätzung. Fehlen Anforderungen, gibt es einen Abzug. Unten wird das Gesamtgewicht mit der Gewichtsklasse angezeigt. Eine Startklasse setzt die Stats auf ihre Startwerte. «Top 10 Waffen» zeigt die stärksten Waffen für die eigenen Stats. «Rüstung optimieren» wählt die Rüstung mit der höchsten physischen Abwehr für eine Gewichtsklasse. Im Waffenvergleich stehen zwei Waffen nebeneinander, und in der Mitte steht, welche wo besser ist.
+
+Waffen kann man als Favorit speichern und im Favoriten-Fenster mit den aktuellen Stats ansehen. Im Boss-Fenster kann man Bosse als besiegt abhaken und nur die fehlenden anzeigen lassen. Man kann auch die eigenen Tode pro Boss zählen und sich eine Rangliste anzeigen lassen. Der Zufalls-Build würfelt Waffen, Rüstung, vier Talismane und eine Geisterasche, jeweils mit Bild. Die Tagesherausforderung gibt jeden Tag eine neue Challenge, die man abhaken kann.
+
+In den Fenstern Bosse, Gegner und Nutz-Items gibt es ein Suchfeld. Bei nur einem Treffer wird er direkt angezeigt. Alle Listen sind alphabetisch sortiert. Mit Esc schliesst man ein Fenster, und mit Strg+C kopiert man die angezeigten Infos. Die Bilder werden beim Anzeigen aus dem Elden Ring Wiki geladen, darum braucht man dafür Internet.
+
+Man kann mehrere Charaktere anlegen. Jeder Charakter hat eigene Stats, Favoriten, besiegte Bosse, Tode und Tagesherausforderungen. Diese Daten werden unter `%APPDATA%\Elden Ring Datenbank\` als Textdateien gespeichert. Die Daten selbst stehen in `Waffen_Datenbank Offiziell.xlsx` und `Waffen_Datenbank Englisch.xlsx`, die beide neben dem Programm liegen müssen.
+<img width="383" height="296" alt="image" src="https://github.com/user-attachments/assets/c51dc376-c39a-419d-b81e-65bc0585cd7e" />
 
 ## 16.10.26 
 - [x] Excel Datei fixen
